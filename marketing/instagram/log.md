@@ -176,3 +176,5 @@ Drie vragen:
 Reel: Nachttrein (lo-fi; vorige Balkan Trein = folk), format pov (vorige zondag montage). Geen links met UTM (enkel "loveke.be" als tekst). Geen songvoorstellen (optioneel).
 
 Nog niet gebruikt: tanktop (voorjaar), maatgids (wacht op echte foto's van Akke en Nastya), strip 1 p. 11-12 (Kyiv) voor volgende week als vervolg.
+
+SellQo (29-11): 4 rijen ingevoegd (carousel 9332b26c, story 55f00839 `manual`/`sticker`, post a106fe3f, reel fb5e2571 met Nachttrein), alle andere op `pending_approval`; recepten via raw-URL van commit 5eb2d0e opgehaald (pg_net) i.p.v. inline geplakt. Melding `social_posts_ready` verstuurd. Onafhankelijke review na fixes niet opnieuw gedraaid; eigen herbekijk van de contactsheet: carrousel 11, story 10, post 10, reel 11.
