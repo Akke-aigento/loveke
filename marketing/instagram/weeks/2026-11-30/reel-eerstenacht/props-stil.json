@@ -1,0 +1,56 @@
+{
+ "brand": "loveke",
+ "hook": "POV: je kent hem sinds gisteren.",
+ "transition": "cut",
+ "captionStyle": "pop",
+ "scenes": [
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-11-30/reel-eerstenacht/r1-trein.jpg",
+   "dur": 2.857,
+   "move": "in",
+   "caption": "Samen op de trein naar Oekraïne."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-11-30/reel-eerstenacht/r3-avond.jpg",
+   "dur": 2.857,
+   "move": "right",
+   "caption": "De avond valt."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-11-30/reel-eerstenacht/r4-motel.jpg",
+   "dur": 2.857,
+   "move": "in",
+   "caption": "Mukachevo. Een motel."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-11-30/reel-eerstenacht/r5-warm.jpg",
+   "dur": 2.857,
+   "move": "out",
+   "caption": "Veel te warm."
+  },
+  {
+   "type": "title",
+   "dur": 2.857,
+   "bg": "accent",
+   "title": "Eén bedje.\nBroek aan.\nBraaf hoor."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-11-30/reel-eerstenacht/r7-plafond.jpg",
+   "dur": 2.857,
+   "move": "in",
+   "caption": "De hele nacht gepraat en gelachen."
+  },
+  {
+   "type": "title",
+   "dur": 4.286,
+   "bg": "accent",
+   "title": "Sommige nachten\nveranderen alles.",
+   "sub": "Mukachevo, 2024 · het hele verhaal in strip: loveke.be"
+  }
+ ]
+}
