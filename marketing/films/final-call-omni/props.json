@@ -1,71 +1,79 @@
 {
  "brand": "loveke",
- "msgTop": 1450,
  "shots": [
   {
-   "src": "loveke/films/final-call-omni/shots/a-door-v5-1.mp4",
-   "from": 0.8,
-   "dur": 1.8,
+   "src": "loveke/films/final-call-omni/shots/r2-a1.mp4",
+   "from": 0.7,
+   "dur": 1.9,
    "volume": 1.0
   },
   {
-   "src": "loveke/films/final-call-omni/shots/b-run-hd2.mp4",
-   "from": 0,
-   "dur": 2.4,
-   "volume": 1.0
-  },
-  {
-   "src": "loveke/films/final-call-omni/shots/c-gate-v3-1.mp4",
-   "from": 1.2,
+   "src": "loveke/films/final-call-omni/shots/r2-b2.mp4",
+   "from": 0.6,
    "dur": 2.2,
    "volume": 1.0
   },
   {
-   "src": "loveke/films/final-call-omni/shots/d-nastya-v3-2.mp4",
-   "from": 0.3,
+   "src": "loveke/films/final-call-omni/shots/r2-c2.mp4",
+   "from": 1.0,
    "dur": 2.6,
-   "volume": 0.7
+   "volume": 1.0
   },
   {
-   "src": "loveke/films/final-call-omni/shots/e-plane-hd1.mp4",
-   "from": 0.5,
-   "dur": 3.5,
-   "volume": 0.7
+   "src": "loveke/films/final-call-omni/shots/r2-d2.mp4",
+   "from": 0.3,
+   "dur": 2.8,
+   "volume": 0.8
+  },
+  {
+   "src": "loveke/films/final-call-omni/shots/r2-e1.mp4",
+   "from": 0.0,
+   "dur": 3.8,
+   "volume": 0.8
   }
  ],
  "voices": [],
  "lines": [
   {
    "text": "One more minute...",
-   "start": 0.2,
-   "end": 1.6,
-   "who": "Nastya"
+   "start": 0.25,
+   "end": 1.8,
+   "bottom": 1560
   },
   {
    "text": "Final call.",
-   "start": 1.8,
-   "end": 2.8,
-   "who": "Gate"
+   "start": 2.15,
+   "end": 3.5
   },
   {
    "text": "Made it!",
-   "start": 5.0,
-   "end": 6.2,
-   "who": "Akke"
+   "start": 5.25,
+   "end": 6.5
+  },
+  {
+   "text": "Was it worth it?",
+   "kind": "msg",
+   "side": "out",
+   "start": 8.3,
+   "end": 9.5,
+   "top": 300
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "in",
-   "start": 8.0,
-   "end": 12.5
+   "start": 9.5,
+   "end": 13.3,
+   "top": 1150,
+   "instant": true
   },
   {
    "text": "Every second.",
    "kind": "msg",
    "side": "out",
-   "start": 10.6,
-   "end": 12.5
+   "start": 11.1,
+   "end": 13.3,
+   "top": 1150
   }
  ],
  "music": "loveke/music/emotioneel-lange-afstand.mp3",
@@ -74,7 +82,9 @@
  "end": {
   "title": "Born from Love.\nWorn on the Street.",
   "sub": "loveke.be",
-  "dur": 1.2,
-  "logo": false
- }
+  "dur": 2.0,
+  "logo": false,
+  "bg": "loveke/films/final-call-omni/end-bg.jpg"
+ },
+ "subBottom": 640
 }
