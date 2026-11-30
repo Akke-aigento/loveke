@@ -1,0 +1,54 @@
+{
+  "_info": "Reeks 1 'One More Minute' (TikTok). Beginbeelden in storage social-media/loveke/films/tt/<id>.jpg. Omni 720p 4s, stijl 2. Basisprompt wordt voor elke prompt gezet. Max 8 per minuut, 40 per dag (Tier 1).",
+  "base": "Hand-drawn 2D animated film; keep exactly this art style, these characters, outfits and setting; nothing appears or disappears; no new text. ",
+  "episodes": {
+    "1": {
+      "title": "Is anyone out there?",
+      "shots": {
+        "e1a": "Continue from this image: the door handle rattles hard and the door shakes. Sound from the first frame: the handle rattling and a woman's muffled voice from behind the door calling: \"Hello? Is anyone out there?\" No music.",
+        "e1b": "Continue from this image: he hears the rattling, turns his head toward the building, takes a slow sip of beer and grins. He does not speak. Sound: summer evening courtyard, distant rattling. No music.",
+        "e1c": "Continue from this image: she stumbles out, catches her breath, looks up, freezes, and says with a shy laugh: \"...Who are you?\" Her mouth moves clearly with the words. Sound: door creak, her voice. No music."
+      },
+      "lines": ["Hello? Is anyone out there?", "...Who are you?"],
+      "onscreen": ["25 minutes. Locked in a hostel bathroom.", "Part 1"]
+    },
+    "2": {
+      "title": "You could always come along",
+      "shots": {
+        "e2a": "Continue from this image: she leans in, laughs and says teasingly: \"You could always come along...\" Her mouth moves clearly with the words. He stays silent. Sound: sunny square ambience, her voice. No music.",
+        "e2b-v2": "Continue from this image: he slowly lowers the little glass, holds her gaze across the table and his smile turns into a decision. He does not speak. Sound: café ambience. No music.",
+        "e2c": "Continue from this image: he drops into the seat next to her with a big grin as the train doors slam shut and the train starts moving; she stares at him, then bursts out laughing. Neither speaks. Sound: doors closing, train starting. No music."
+      },
+      "lines": ["You could always come along..."],
+      "onscreen": ["It was a joke.", "Two hours later:", "Part 2"]
+    },
+    "3": {
+      "title": "No plan. No clean clothes.",
+      "shots": {
+        "e3a": "Continue from this image: the train rattles along, he spreads his empty hands with a shrug, she laughs and shakes her head. Neither speaks. Sound: train rhythm. No music.",
+        "e3b": "Continue from this image: her head rests on his shoulder as she sleeps; he holds perfectly still, breathes out slowly and smiles. Neither speaks. Sound: train rhythm, soft. No music.",
+        "e3c": "Continue from this image: lights streak past the window, he looks down at her with longing and gently leans his cheek against her hair. Neither speaks. Sound: train at night. No music."
+      },
+      "onscreen": ["No plan. No clean clothes.", "She fell asleep on me.", "I didn't move for 4 hours.", "Part 3"]
+    },
+    "4": {
+      "title": "One bed. 38 degrees.",
+      "shots": {
+        "e4a": "Continue from this image: the old fan turns slowly, they lie facing each other on top of the sheets, fully clothed, whispering and laughing softly. Sound: fan humming, night street. No music.",
+        "e4b": "Continue from this image: their faces are centimeters apart, both hold their breath, her eyes drop to his lips, then back up; neither moves closer. Neither speaks. Sound: quiet room, fan. No music.",
+        "e4c": "Continue from this image: sunrise light slowly fills the room, they are still lying face to face, she laughs softly, they realize they talked all night. Neither speaks. Sound: birds outside. No music."
+      },
+      "onscreen": ["One bed. 38 degrees.", "We talked until sunrise.", "Part 4"]
+    },
+    "5": {
+      "title": "She showed me her whole city",
+      "shots": {
+        "e5a": "Continue from this image: she pulls him along by the hand, laughing and pointing at the golden domes; he follows, looking only at her. Neither speaks. Sound: summer city, church bells far away. No music.",
+        "e5b": "Continue from this image: golden sunset light, their foreheads touch, she closes her eyes, he slowly leans in for a kiss. Neither speaks. Sound: river, soft wind. No music.",
+        "e5c": "Continue from this image: the train whistle blows, their hands slowly slip apart as the train begins to move; she whispers: \"So... this is goodbye?\" Her mouth moves clearly. Sound: train whistle, her voice. No music."
+      },
+      "lines": ["So... this is goodbye?"],
+      "onscreen": ["She showed me her whole city.", "Part 5"]
+    }
+  }
+}
