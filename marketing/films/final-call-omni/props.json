@@ -10,7 +10,7 @@
   {
    "src": "loveke/films/final-call-omni/shots/r2-b2.mp4",
    "from": 0.9,
-   "dur": 2.0,
+   "dur": 1.65,
    "volume": 1.0
   },
   {
@@ -23,13 +23,13 @@
    "src": "loveke/films/final-call-omni/shots/r2-d2.mp4",
    "from": 1.1,
    "dur": 2.4,
-   "volume": 0.5
+   "volume": 0.2
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-e1.mp4",
    "from": 0.0,
    "dur": 3.8,
-   "volume": 0.6
+   "volume": 0.35
   }
  ],
  "voices": [],
@@ -43,29 +43,29 @@
   {
    "text": "Final call.",
    "start": 2.35,
-   "end": 3.6,
+   "end": 3.45,
    "bottom": 1520
   },
   {
    "text": "Made it!",
-   "start": 4.45,
-   "end": 5.4,
+   "start": 4.15,
+   "end": 5.1,
    "bottom": 1520
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "out",
-   "start": 6.7,
-   "end": 7.9,
+   "start": 6.4,
+   "end": 7.6,
    "top": 230
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "in",
-   "start": 7.9,
-   "end": 11.7,
+   "start": 7.6,
+   "end": 11.4,
    "top": 1150,
    "instant": true
   },
@@ -73,8 +73,8 @@
    "text": "Every second.",
    "kind": "msg",
    "side": "out",
-   "start": 9.9,
-   "end": 11.7,
+   "start": 9.0,
+   "end": 11.4,
    "top": 1150
   }
  ],
@@ -84,7 +84,7 @@
  "end": {
   "title": "Born from Love.\nWorn on the Street.",
   "sub": "loveke.be",
-  "dur": 1.6,
+  "dur": 2.2,
   "logo": false,
   "bg": "loveke/films/final-call-omni/end-bg.jpg"
  },
