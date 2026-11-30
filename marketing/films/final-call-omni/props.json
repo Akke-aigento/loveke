@@ -1,0 +1,80 @@
+{
+ "brand": "loveke",
+ "msgTop": 1450,
+ "shots": [
+  {
+   "src": "loveke/films/final-call-omni/shots/a-door-v5-1.mp4",
+   "from": 0.8,
+   "dur": 1.8,
+   "volume": 1.0
+  },
+  {
+   "src": "loveke/films/final-call-omni/shots/b-run-hd2.mp4",
+   "from": 0,
+   "dur": 2.4,
+   "volume": 1.0
+  },
+  {
+   "src": "loveke/films/final-call-omni/shots/c-gate-v3-1.mp4",
+   "from": 1.2,
+   "dur": 2.2,
+   "volume": 1.0
+  },
+  {
+   "src": "loveke/films/final-call-omni/shots/d-nastya-v3-2.mp4",
+   "from": 0.3,
+   "dur": 2.6,
+   "volume": 0.7
+  },
+  {
+   "src": "loveke/films/final-call-omni/shots/e-plane-hd1.mp4",
+   "from": 0.5,
+   "dur": 3.5,
+   "volume": 0.7
+  }
+ ],
+ "voices": [],
+ "lines": [
+  {
+   "text": "One more minute...",
+   "start": 0.2,
+   "end": 1.6,
+   "who": "Nastya"
+  },
+  {
+   "text": "Final call.",
+   "start": 1.8,
+   "end": 2.8,
+   "who": "Gate"
+  },
+  {
+   "text": "Made it!",
+   "start": 5.0,
+   "end": 6.2,
+   "who": "Akke"
+  },
+  {
+   "text": "Was it worth it?",
+   "kind": "msg",
+   "side": "in",
+   "start": 8.0,
+   "end": 12.5
+  },
+  {
+   "text": "Every second.",
+   "kind": "msg",
+   "side": "out",
+   "start": 10.6,
+   "end": 12.5
+  }
+ ],
+ "music": "loveke/music/emotioneel-lange-afstand.mp3",
+ "musicVolume": 0.3,
+ "duck": 0.4,
+ "end": {
+  "title": "Born from Love.\nWorn on the Street.",
+  "sub": "loveke.be",
+  "dur": 1.2,
+  "logo": false
+ }
+}
