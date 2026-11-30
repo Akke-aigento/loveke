@@ -2,68 +2,69 @@
  "brand": "loveke",
  "shots": [
   {
-   "src": "loveke/films/final-call-omni/shots/r2-a1.mp4",
-   "from": 0.7,
-   "dur": 1.9,
+   "src": "loveke/films/final-call-omni/shots/r3-a1.mp4",
+   "from": 0.0,
+   "dur": 1.8,
    "volume": 1.0
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-b2.mp4",
-   "from": 0.6,
-   "dur": 2.2,
+   "from": 0.9,
+   "dur": 2.0,
    "volume": 1.0
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-c2.mp4",
-   "from": 1.0,
-   "dur": 2.6,
+   "from": 1.4,
+   "dur": 2.2,
    "volume": 1.0
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-d2.mp4",
    "from": 0.3,
    "dur": 2.8,
-   "volume": 0.8
+   "volume": 0.5
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-e1.mp4",
    "from": 0.0,
    "dur": 3.8,
-   "volume": 0.8
+   "volume": 0.6
   }
  ],
  "voices": [],
  "lines": [
   {
    "text": "One more minute...",
-   "start": 0.25,
-   "end": 1.8,
+   "start": 0.35,
+   "end": 1.7,
    "bottom": 1560
   },
   {
    "text": "Final call.",
-   "start": 2.15,
-   "end": 3.5
+   "start": 2.35,
+   "end": 3.6
   },
   {
    "text": "Made it!",
-   "start": 5.25,
-   "end": 6.5
+   "start": 4.95,
+   "end": 5.95,
+   "bottom": 880
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "out",
-   "start": 8.3,
-   "end": 9.5,
+   "start": 8.0,
+   "end": 8.8,
    "top": 300
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "in",
-   "start": 9.5,
-   "end": 13.3,
+   "start": 8.8,
+   "end": 12.6,
    "top": 1150,
    "instant": true
   },
@@ -71,8 +72,8 @@
    "text": "Every second.",
    "kind": "msg",
    "side": "out",
-   "start": 11.1,
-   "end": 13.3,
+   "start": 10.8,
+   "end": 12.6,
    "top": 1150
   }
  ],
