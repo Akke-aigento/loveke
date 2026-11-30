@@ -15,14 +15,14 @@
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-c2.mp4",
-   "from": 1.4,
-   "dur": 2.2,
+   "from": 1.9,
+   "dur": 1.7,
    "volume": 1.0
   },
   {
    "src": "loveke/films/final-call-omni/shots/r2-d2.mp4",
-   "from": 0.3,
-   "dur": 2.8,
+   "from": 1.1,
+   "dur": 2.4,
    "volume": 0.5
   },
   {
@@ -38,33 +38,34 @@
    "text": "One more minute...",
    "start": 0.35,
    "end": 1.7,
-   "bottom": 1560
+   "bottom": 1520
   },
   {
    "text": "Final call.",
    "start": 2.35,
-   "end": 3.6
+   "end": 3.6,
+   "bottom": 1520
   },
   {
    "text": "Made it!",
-   "start": 4.95,
-   "end": 5.95,
-   "bottom": 880
+   "start": 4.45,
+   "end": 5.4,
+   "bottom": 1520
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "out",
-   "start": 8.0,
-   "end": 8.8,
-   "top": 300
+   "start": 6.7,
+   "end": 7.9,
+   "top": 230
   },
   {
    "text": "Was it worth it?",
    "kind": "msg",
    "side": "in",
-   "start": 8.8,
-   "end": 12.6,
+   "start": 7.9,
+   "end": 11.7,
    "top": 1150,
    "instant": true
   },
@@ -72,20 +73,21 @@
    "text": "Every second.",
    "kind": "msg",
    "side": "out",
-   "start": 10.8,
-   "end": 12.6,
+   "start": 9.9,
+   "end": 11.7,
    "top": 1150
   }
  ],
  "music": "loveke/music/emotioneel-lange-afstand.mp3",
  "musicVolume": 0.3,
- "duck": 0.4,
+ "duck": 0.55,
  "end": {
   "title": "Born from Love.\nWorn on the Street.",
   "sub": "loveke.be",
-  "dur": 2.0,
+  "dur": 1.6,
   "logo": false,
   "bg": "loveke/films/final-call-omni/end-bg.jpg"
  },
- "subBottom": 640
+ "subBottom": 640,
+ "musicFrom": 0.5
 }
