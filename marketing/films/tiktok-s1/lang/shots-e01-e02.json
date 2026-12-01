@@ -1,0 +1,29 @@
+{
+  "_info": "Omni-shots voor afl. 1 en 2 (lang). Beginbeelden: storage social-media/loveke/films/lang/<img>.jpg. 720p, duur per shot. Stemproef: A = Omni spreekt zelf met vaste stemomschrijving; B = ElevenLabs-stem (vo/<id>.mp3) eroverheen, Omni-stem gedempt. Max 8 per 70 s. Samen 21 shots.",
+  "base": "Hand-drawn 2D animated film; keep exactly this art style, these characters, outfits and setting; nothing appears or disappears; no new text. Akke's voice: warm, low male voice with a light Flemish accent. Nastya's voice: soft, warm female voice with a light Ukrainian accent. No music. ",
+  "e01": [
+    {"id": "e01-s01", "img": "e01-s01", "dur": "8s", "p": "The brass handle rattles hard and the door shakes. Sound from the first frame: rattling, and Nastya's muffled, panicky voice from behind the door: \"Hello?! Is anyone out there?!\"", "vo": "e01-n01"},
+    {"id": "e01-s02", "img": "e01-s02", "dur": "8s", "p": "He hears the rattling, turns his head toward the building, takes a slow sip of beer and says, amused, to nobody: \"...Is someone stuck in there?\" His mouth moves with the words.", "vo": "e01-a02"},
+    {"id": "e01-s03", "img": "test-gemini-nano-banana-2-1", "dur": "10s", "p": "She pulls at the stuck handle with both hands, laughing out of frustration, and says: \"This is not happening. This is NOT happening.\" Her mouth moves clearly with the words.", "vo": "e01-n03"},
+    {"id": "e01-s04", "img": "e01-s04", "dur": "8s", "p": "He leans against the door and calls through it with a grin: \"Hey! Try pushing, not pulling.\" Then a muffled female voice answers from behind the door: \"I AM pushing!\" and he bites back a laugh.", "vo": "e01-a04+e01-n04"},
+    {"id": "e01-s05", "img": "e01-s05", "dur": "8s", "p": "He jiggles the handle, concentrating, and says: \"Okay. On three. One... two...\" His mouth moves clearly with the words.", "vo": "e01-a05"},
+    {"id": "e01-s06", "img": "e01-s06", "dur": "8s", "p": "Continue the moment: they stand frozen, faces close, eyes locked, her breath catching, a slow smile forming on both faces. Nobody speaks. Sound: a soft click, then quiet."},
+    {"id": "e01-s07a", "img": "e01-s07a", "dur": "6s", "p": "She catches her breath, looks up and asks softly with a shy smile: \"...Who are you?\" Her mouth moves clearly with the words.", "vo": "e01-n07"},
+    {"id": "e01-s07b", "img": "e01-s07b", "dur": "6s", "p": "He looks down at her with a charming half-smile and says: \"The guy who saved you. Barefoot.\" His mouth moves clearly with the words. She laughs softly off-screen.", "vo": "e01-a07"},
+    {"id": "e01-s08", "img": "e01-s08", "dur": "10s", "p": "She takes the bottle with a laugh and drinks; he asks: \"So... where are you heading?\" She hands it back and answers: \"Home. Kyiv.\" Both mouths move with their own lines. Sound: courtyard evening.", "vo": "e01-a08+e01-n08"},
+    {"id": "e01-s09", "img": "e01-s09", "dur": "10s", "p": "He says quietly: \"Kyiv... never been.\" She holds his gaze and answers with a teasing smile: \"Then come.\" Both mouths move with their own lines.", "vo": "e01-a09+e01-n09"},
+    {"id": "e01-s10", "img": "e01-s10", "dur": "8s", "p": "She walks toward the door, looks back over her shoulder and says playfully: \"Train leaves at noon.\" He stays seated, stunned. Her mouth moves with the words.", "vo": "e01-n10"}
+  ],
+  "e02": [
+    {"id": "e02-s01", "img": "e02-s01", "dur": "8s", "p": "She zips her backpack; he leans in the doorway and says with a lazy smile: \"So... noon, huh?\" His mouth moves with the words. She smiles without looking up.", "vo": "e02-a01"},
+    {"id": "e02-s02", "img": "e02-s02", "dur": "8s", "p": "She raises the tiny glass and says with a grin: \"Becherovka. At noon. Welcome to Slovakia.\" Her mouth moves clearly with the words. Sound: sunny square ambience.", "vo": "e02-n02"},
+    {"id": "e02-s03", "img": "e02-s03", "dur": "8s", "p": "They clink glasses, he drinks and coughs with watering eyes, she laughs at him. Nobody speaks. Sound: clink, coughing, her laughter."},
+    {"id": "e02-s04", "img": "e02-s04-v2", "dur": "8s", "p": "She leans in and says teasingly: \"You could always come along...\" then after a beat, with a wink: \"...I'm joking.\" Her mouth moves clearly with the words.", "vo": "e02-n04"},
+    {"id": "e02-s05", "img": "e02-s05", "dur": "6s", "p": "A slow, decisive smile spreads over his face; he says softly: \"Sure you are.\" His mouth moves with the words.", "vo": "e02-a05"},
+    {"id": "e02-s06", "img": "e02-s06", "dur": "6s", "p": "He stuffs the t-shirt into the tiny backpack in a rush and hops into his sneakers. Nobody speaks. Sound: rustling, zipper, hurried steps."},
+    {"id": "e02-s07", "img": "e02-s07", "dur": "8s", "p": "He sprints along the platform toward the train as the doors start to close; the camera tracks with him. Nobody speaks. Sound: running footsteps, a conductor's whistle, doors hissing."},
+    {"id": "e02-s08", "img": "e02-s08", "dur": "8s", "p": "The train starts moving; he catches his breath and says with a grin: \"Is this seat taken?\" His mouth moves with the words. She turns her head toward him slowly.", "vo": "e02-a08"},
+    {"id": "e02-s09", "img": "e02-s09", "dur": "10s", "p": "She stares at him, bursts out laughing and says: \"You're crazy.\" He grins and answers: \"You invited me.\" Both mouths move with their own lines. Sound: train rhythm.", "vo": "e02-n09+e02-a09"},
+    {"id": "e02-s10", "img": "e02-s10", "dur": "8s", "p": "The conductor's hand taps his shoulder and a stern male voice off-screen says: \"Tickets, please.\" He freezes with a guilty wide-eyed grin. Nobody else speaks.", "vo": "e02-c10"}
+  ]
+}
