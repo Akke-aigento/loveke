@@ -30,3 +30,6 @@ We kiezen wat in de jury het best scoort, en daarna geldt het voor de hele reeks
 ## Beginbeelden (klaar, 1 dec, via gm_image)
 Storage `social-media/loveke/films/lang/`: e01-s01, e01-s02, s03 = `test-gemini-nano-banana-2-1.jpg`, e01-s04, e01-s05, e01-s06, e01-s07a (Nastya close-up, Pro), e01-s07b (Akke over-the-shoulder, Pro), e01-s08, e01-s09, e01-s10.
 Shot 7 = twee shots (7a zij: "...Who are you?", 7b hij: "The guy who saved you. Barefoot."), samen 11 Omni-shots.
+
+## Stemmen klaar (1 dec, 23u)
+ElevenLabs (Diederik = Akke, Marlena = Nastya), 13 zinnen in storage `social-media/loveke/films/lang/vo/e01-<a|n><scène>.mp3` + `.json` (woordtijden). Max 3 tegelijk bij ElevenLabs.
