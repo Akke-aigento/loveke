@@ -1,0 +1,56 @@
+{
+ "name": "e2",
+ "pings": [],
+ "props": {
+  "brand": "loveke",
+  "shots": [
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e2a.mp4",
+    "from": 0.0,
+    "dur": 2.8,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e2b-v2.mp4",
+    "from": 0.5,
+    "dur": 2.5,
+    "volume": 0.8
+   },
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e2c-r2.mp4",
+    "from": 0.0,
+    "dur": 3.5,
+    "volume": 1.0
+   }
+  ],
+  "lines": [
+   {
+    "text": "You could always come along...",
+    "start": 0.1,
+    "end": 2.7
+   },
+   {
+    "text": "Two hours later:",
+    "kind": "text",
+    "start": 5.3,
+    "end": 6.8
+   }
+  ],
+  "hook": {
+   "text": "She said it as a joke.",
+   "dur": 2.4
+  },
+  "music": "loveke/music/folk-balkan-trein.mp3",
+  "musicVolume": 0.3,
+  "duck": 0.5,
+  "subBottom": 620,
+  "end": {
+   "title": "Part 2",
+   "sub": "Part 3 tomorrow",
+   "dur": 1.6,
+   "logo": false,
+   "bg": "loveke/films/tiktok-s1/end-e2.jpg",
+   "pos": "bottom"
+  }
+ }
+}

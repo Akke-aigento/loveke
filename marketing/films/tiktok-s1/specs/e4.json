@@ -1,0 +1,57 @@
+{
+ "name": "e4",
+ "pings": [],
+ "props": {
+  "brand": "loveke",
+  "shots": [
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e4a.mp4",
+    "from": 0.0,
+    "dur": 2.8,
+    "volume": 0.8
+   },
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e4b.mp4",
+    "from": 0.0,
+    "dur": 3.0,
+    "volume": 0.8
+   },
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e4c.mp4",
+    "from": 0.0,
+    "dur": 3.0,
+    "volume": 0.8
+   }
+  ],
+  "lines": [
+   {
+    "text": "Neither of us moved closer.",
+    "kind": "text",
+    "start": 2.9,
+    "end": 5.7
+   },
+   {
+    "text": "We talked until sunrise.",
+    "kind": "text",
+    "start": 5.9,
+    "end": 8.8
+   }
+  ],
+  "hook": {
+   "text": "One bed. 38 degrees.",
+   "dur": 2.4
+  },
+  "music": "loveke/music/warm-zachte-ochtend.mp3",
+  "musicVolume": 0.3,
+  "duck": 0.5,
+  "subBottom": 620,
+  "end": {
+   "title": "Part 4",
+   "sub": "Part 5 tomorrow",
+   "dur": 1.6,
+   "logo": false,
+   "bg": "loveke/films/tiktok-s1/end-e4.jpg",
+   "pos": "bottom"
+  }
+ }
+}

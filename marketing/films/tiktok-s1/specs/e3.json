@@ -1,0 +1,57 @@
+{
+ "name": "e3",
+ "pings": [],
+ "props": {
+  "brand": "loveke",
+  "shots": [
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e3a-r2.mp4",
+    "from": 0.0,
+    "dur": 2.8,
+    "volume": 0.8
+   },
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e3b.mp4",
+    "from": 0.0,
+    "dur": 3.0,
+    "volume": 0.8
+   },
+   {
+    "src": "loveke/films/tiktok-s1/shots/tt-e3c.mp4",
+    "from": 0.0,
+    "dur": 3.0,
+    "volume": 0.8
+   }
+  ],
+  "lines": [
+   {
+    "text": "She fell asleep on me.",
+    "kind": "text",
+    "start": 2.9,
+    "end": 5.7
+   },
+   {
+    "text": "I didn't move for 4 hours.",
+    "kind": "text",
+    "start": 5.9,
+    "end": 8.8
+   }
+  ],
+  "hook": {
+   "text": "No plan. No clean clothes.",
+   "dur": 2.4
+  },
+  "music": "loveke/music/lo-fi-nachttrein.mp3",
+  "musicVolume": 0.3,
+  "duck": 0.5,
+  "subBottom": 620,
+  "end": {
+   "title": "Part 3",
+   "sub": "Part 4 tomorrow",
+   "dur": 1.6,
+   "logo": false,
+   "bg": "loveke/films/tiktok-s1/end-e3.jpg",
+   "pos": "bottom"
+  }
+ }
+}
