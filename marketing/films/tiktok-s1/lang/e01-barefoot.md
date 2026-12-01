@@ -26,3 +26,7 @@ We kiezen wat in de jury het best scoort, en daarna geldt het voor de hele reeks
 - 10 beginbeelden via `gm_image` (Nano Banana 2.1, ±$0,05 per beeld; castbladen blijven Pro).
 - 10 Omni-shots van 8–10 s, 720p: ±90 s × $0,07 ≈ $6,30.
 - Montage met build_episode.py, filmqc, één jury-ronde.
+
+## Beginbeelden (klaar, 1 dec, via gm_image)
+Storage `social-media/loveke/films/lang/`: e01-s01, e01-s02, s03 = `test-gemini-nano-banana-2-1.jpg`, e01-s04, e01-s05, e01-s06, e01-s07a (Nastya close-up, Pro), e01-s07b (Akke over-the-shoulder, Pro), e01-s08, e01-s09, e01-s10.
+Shot 7 = twee shots (7a zij: "...Who are you?", 7b hij: "The guy who saved you. Barefoot."), samen 11 Omni-shots.
