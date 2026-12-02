@@ -1,0 +1,147 @@
+{
+ "name": "e02-A",
+ "pings": [],
+ "props": {
+  "brand": "loveke",
+  "shots": [
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s01.mp4",
+    "from": 0.9,
+    "dur": 3.2,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s02.mp4",
+    "from": 0.0,
+    "dur": 5.2,
+    "volume": 0.77
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s03.mp4",
+    "from": 2.5,
+    "dur": 4.5,
+    "volume": 0.92
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s04-v3.mp4",
+    "from": 0.9,
+    "dur": 4.6,
+    "volume": 0.92
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s05.mp4",
+    "from": 0.5,
+    "dur": 4.0,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s06.mp4",
+    "from": 0.0,
+    "dur": 4.5,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s07.mp4",
+    "from": 0.0,
+    "dur": 5.6,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s08.mp4",
+    "from": 0.4,
+    "dur": 3.0,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s09.mp4",
+    "from": 0.0,
+    "dur": 6.6,
+    "volume": 0.94
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e02-s10-v2.mp4",
+    "from": 0.0,
+    "dur": 3.4,
+    "volume": 1.0
+   }
+  ],
+  "lines": [
+   {
+    "text": "So... noon, huh?",
+    "start": 0.14,
+    "end": 1.95
+   },
+   {
+    "text": "Becherovka. At noon. Welcome to Slovakia.",
+    "start": 3.8,
+    "end": 8.05
+   },
+   {
+    "text": "*cough*",
+    "start": 9.4,
+    "end": 11.0,
+    "kind": "text",
+    "top": 320
+   },
+   {
+    "text": "You could always come along...",
+    "start": 13.2,
+    "end": 14.85
+   },
+   {
+    "text": "...I'm joking.",
+    "start": 15.95,
+    "end": 17.5
+   },
+   {
+    "text": "Sure you are.",
+    "start": 18.94,
+    "end": 20.15
+   },
+   {
+    "text": "11:52",
+    "start": 21.8,
+    "end": 24.1,
+    "kind": "text",
+    "top": 320
+   },
+   {
+    "text": "Is this seat taken?",
+    "start": 32.7,
+    "end": 33.69
+   },
+   {
+    "text": "You're crazy.",
+    "start": 34.9,
+    "end": 37.05
+   },
+   {
+    "text": "You invited me.",
+    "start": 37.6,
+    "end": 38.75
+   },
+   {
+    "text": "Tickets, please.",
+    "start": 41.2,
+    "end": 42.31
+   }
+  ],
+  "hook": {
+   "text": "11:40. Her train leaves at noon.",
+   "dur": 2.8
+  },
+  "music": "loveke/music/folk-balkan-trein.mp3",
+  "musicVolume": 0.22,
+  "musicFrom": 0.5,
+  "duck": 0.45,
+  "subBottom": 620,
+  "end": {
+   "title": "One More Minute",
+   "sub": "Part 3 tomorrow",
+   "dur": 2.0,
+   "logo": false,
+   "bg": "loveke/films/tiktok-s1/lang/end-e02.jpg",
+   "pos": "bottom"
+  }
+ }
+}

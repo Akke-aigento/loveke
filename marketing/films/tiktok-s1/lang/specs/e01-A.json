@@ -1,0 +1,161 @@
+{
+ "name": "e01-A",
+ "pings": [],
+ "props": {
+  "brand": "loveke",
+  "shots": [
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s01.mp4",
+    "from": 0.0,
+    "dur": 3.4,
+    "volume": 0.84
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s02.mp4",
+    "from": 2.5,
+    "dur": 3.6,
+    "volume": 0.8
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s03.mp4",
+    "from": 0.0,
+    "dur": 3.75,
+    "volume": 0.55
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s04.mp4",
+    "from": 0.0,
+    "dur": 5.8,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s05.mp4",
+    "from": 0.6,
+    "dur": 4.8,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s06.mp4",
+    "from": 0.0,
+    "dur": 4.0,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s07a-v3.mp4",
+    "from": 1.6,
+    "dur": 2.0,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s07b.mp4",
+    "from": 0.0,
+    "dur": 4.6,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s08.mp4",
+    "from": 1.6,
+    "dur": 5.4,
+    "volume": 0.53
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s09.mp4",
+    "from": 0.0,
+    "dur": 5.6,
+    "volume": 1.0
+   },
+   {
+    "src": "loveke/films/tiktok-s1/lang/run/e01-s10.mp4",
+    "from": 0.5,
+    "dur": 5.5,
+    "volume": 0.82
+   }
+  ],
+  "lines": [
+   {
+    "text": "Hello?! Is anyone out there?!",
+    "start": 0.06,
+    "end": 3.35
+   },
+   {
+    "text": "...Is someone stuck in there?",
+    "start": 5.12,
+    "end": 6.75
+   },
+   {
+    "text": "This is not happening. This is NOT happening.",
+    "start": 7.5,
+    "end": 10.75
+   },
+   {
+    "text": "Hey! Try pushing, not pulling.",
+    "start": 10.99,
+    "end": 14.4
+   },
+   {
+    "text": "I AM pushing!",
+    "start": 15.03,
+    "end": 16.5
+   },
+   {
+    "text": "Okay. On three. One... two...",
+    "start": 17.33,
+    "end": 21.35
+   },
+   {
+    "text": "...Who are you?",
+    "start": 25.45,
+    "end": 26.84
+   },
+   {
+    "text": "The guy who saved you. Barefoot.",
+    "start": 28.27,
+    "end": 31.4
+   },
+   {
+    "text": "So... where are you heading?",
+    "start": 32.67,
+    "end": 34.2,
+    "bottom": 1050
+   },
+   {
+    "text": "Home. Kyiv.",
+    "start": 35.65,
+    "end": 37.1,
+    "bottom": 1050
+   },
+   {
+    "text": "Kyiv... never been.",
+    "start": 38.37,
+    "end": 41.0
+   },
+   {
+    "text": "Then come.",
+    "start": 41.35,
+    "end": 42.3
+   },
+   {
+    "text": "Train leaves at noon.",
+    "start": 43.61,
+    "end": 45.04
+   }
+  ],
+  "hook": {
+   "text": "Bratislava. Summer. 25 minutes locked in.",
+   "dur": 2.8
+  },
+  "music": "loveke/music/lo-fi-late-bus.mp3",
+  "musicVolume": 0.22,
+  "musicFrom": 0.5,
+  "duck": 0.45,
+  "subBottom": 620,
+  "end": {
+   "title": "One More Minute",
+   "sub": "Part 2 tomorrow",
+   "dur": 2.0,
+   "logo": false,
+   "bg": "loveke/films/tiktok-s1/lang/end-e01.jpg",
+   "pos": "bottom"
+  }
+ }
+}
