@@ -1,0 +1,61 @@
+{
+ "brand": "loveke",
+ "hook": "'Loveke' was eerst geen merk.",
+ "transition": "cut",
+ "captionStyle": "pop",
+ "scenes": [
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r1-trein.jpg",
+   "dur": 2.5,
+   "move": "in",
+   "caption": "Hij terug naar België."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r2-gsm.jpg",
+   "dur": 2.5,
+   "move": "up",
+   "caption": "Berichten, voice notes, videocalls."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r3-tweelanden.jpg",
+   "dur": 2.5,
+   "move": "out",
+   "caption": "Twee landen, één gevoel."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r4-onderweg.jpg",
+   "dur": 2.5,
+   "move": "in"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r5-woordje.jpg",
+   "dur": 2.5,
+   "move": "in"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r6-vrienden.jpg",
+   "dur": 2.5,
+   "move": "in"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r7-merk.jpg",
+   "dur": 2.5,
+   "move": "out",
+   "caption": "En zo werd een koosnaampje een merk."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-07/reel-koosnaam/r8-eind.jpg",
+   "dur": 3.75,
+   "move": "in"
+  }
+ ],
+ "music": "loveke/music/warm-zachte-ochtend.mp3"
+}
