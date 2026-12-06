@@ -201,3 +201,5 @@ Drie vragen:
 Geen links met UTM (enkel "loveke.be" als tekst). Geen songvoorstellen (optioneel).
 
 Nog niet gebruikt: tanktop (voorjaar), maatgids (wacht op echte foto's van Akke en Nastya), strip 2 is volledig gebruikt; strip 1 is nu helemaal verteld (p. 1-12). Volgende rode draad: nieuw materiaal nodig (zie bericht aan Akke).
+
+SellQo (06-12): 4 rijen ingevoegd (carrousel 70c20db0, post 26a44f9a, story 5176b5d1 `manual`/`sticker`, reel 43d74cc0 met Zachte Ochtend), de rest op `pending_approval`; recepten via raw-URL van commit ccdf754 opgehaald (pg_net). Melding `social_posts_ready` verstuurd.
