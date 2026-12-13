@@ -1,0 +1,69 @@
+{
+ "brand": "loveke",
+ "hook": "Zo ontmoetten wij elkaar.",
+ "transition": "cut",
+ "captionStyle": "pop",
+ "scenes": [
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r0-wc.jpg",
+   "dur": 2.5,
+   "move": "in"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r1-film.jpg",
+   "dur": 2.5,
+   "move": "in"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r2-blotevoeten.jpg",
+   "dur": 2.5,
+   "move": "in",
+   "caption": "Bij ons: hij, blote voeten, een pintje."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r3-voorbij.jpg",
+   "dur": 2.5,
+   "move": "left",
+   "caption": "Zij: een rugzak. Zelfde hostel."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r4-eerstezicht.jpg",
+   "dur": 2.5,
+   "move": "in",
+   "caption": "Liefde op het eerste zicht?"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r5-klok.jpg",
+   "dur": 2.5,
+   "move": "up",
+   "caption": "Hij wachtte. En wachtte."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r6-receptie.jpg",
+   "dur": 2.5,
+   "move": "in",
+   "caption": "Zij zat 25 minuten vast op de wc."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r7-hahaha.jpg",
+   "dur": 3.333,
+   "move": "out",
+   "caption": "Romantisch? Niet echt. Grappig? Absoluut."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-14/reel-ontmoeting/r8-eind.jpg",
+   "dur": 3.75,
+   "move": "in"
+  }
+ ],
+ "music": "loveke/music/emotioneel-perron.mp3"
+}
