@@ -226,3 +226,5 @@ Drie vragen:
 Geen links met UTM (enkel "loveke.be" en "loveke.be/cadeaubon" als tekst). Geen songvoorstellen (optioneel).
 
 Nog niet gebruikt: tanktop (voorjaar), maatgids (wacht op echte foto's), strip 1 p. 6 (de ochtend erna).
+
+SellQo (13-12): 4 rijen ingevoegd (carrousel 316c9b6d, post 31d68c43, story 03788bdf `manual`/`sticker`, reel f0bde38f met Perron), de rest op `pending_approval`; recepten via raw-URL van commit a8c780e opgehaald (pg_net). Melding `social_posts_ready` verstuurd.
