@@ -45,7 +45,8 @@
   },
   "giftCardTeaser": {
     "title": "Give a Loveke gift 🎁",
-    "cta": "Discover gift cards"
+    "cta": "Discover gift cards",
+    "paused": "Our gift card is not on sale right now. We are working on it 🧡"
   },
   "newsletter": {
     "title": "Stay in the loop!",

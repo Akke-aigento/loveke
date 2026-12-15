@@ -1,3 +1,4 @@
+import { sellqoErrorMessage } from './giftCard';
 import React, { createContext, useContext, useCallback, useMemo, useState } from 'react';
 import { useCartQuery, useAddToCart, useUpdateCartItem, useRemoveCartItem, useApplyDiscount, useCreateCheckout } from './hooks';
 import type { Cart, CartItem } from './types';
@@ -13,7 +14,7 @@ interface CartContextType {
   total: number;
   openCart: () => void;
   closeCart: () => void;
-  addItem: (item: { product_id: string; variant_id?: string; quantity: number; title: string; variant_title: string; price: number; image?: string; amount?: number; gift_card_metadata?: { recipient_name: string; recipient_email: string; message?: string; send_date?: string | null } }) => Promise<void>;
+  addItem: (item: { product_id: string; variant_id?: string; quantity: number; title: string; variant_title: string; price: number; image?: string; amount?: number; gift_card_metadata?: { recipient_name: string; recipient_email: string; message?: string; send_date?: string | null } }) => Promise<boolean>;
   updateQuantity: (itemId: string, quantity: number) => Promise<void>;
   removeItem: (itemId: string) => Promise<void>;
   applyDiscount: (code: string) => Promise<void>;
@@ -50,17 +51,21 @@ export function SellQoCartProvider({ children }: { children: React.ReactNode }) 
       });
       (window as unknown as { akke?: (event: string, props?: Record<string, unknown>) => void }).akke?.('In winkelmandje', { product: item.title });
       setIsOpen(true);
+      return true;
     } catch (error) {
       console.error('Add to cart failed:', error);
       const { toast } = await import('sonner');
-      const msg = error instanceof Error ? error.message : '';
-      if (/insufficient stock/i.test(msg)) {
+      const { code, message: msg } = sellqoErrorMessage(error);
+      if (code?.startsWith('GIFT_CARD_') && msg) {
+        toast.error(msg);
+      } else if (code === 'INSUFFICIENT_STOCK' || /insufficient stock/i.test(msg)) {
         toast.error('Deze maat is momenteel niet op voorraad.');
       } else if (/variant not found/i.test(msg)) {
         toast.error('Productconfiguratie klopt niet. Probeer het later opnieuw.');
       } else {
         toast.error('Er ging iets mis bij het toevoegen aan je winkelwagen. Probeer het later opnieuw.');
       }
+      return false;
     }
   }, [addToCartMutation]);
 

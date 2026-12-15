@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSellQoCart } from '@/integrations/sellqo/CartContext';
-import { useProduct, useRelatedProducts, useProductReviews, useProducts } from '@/integrations/sellqo/hooks';
+import { GIFT_CARD_SLUG, useProduct, useRelatedProducts, useProductReviews, useProducts } from '@/integrations/sellqo/hooks';
 import { extractSingle, extractArray } from '@/integrations/sellqo/client';
 import { normalizeProduct, normalizeProducts } from '@/integrations/sellqo/normalizer';
 import type { Product, Review, ReviewsSummary } from '@/integrations/sellqo/types';
@@ -78,7 +78,7 @@ export default function ProductDetail() {
     return (
       <main className="pt-24 pb-16 px-4 min-h-screen overflow-x-hidden flex items-center justify-center">
         <div className="text-center">
-          <p className="font-handwritten text-2xl text-muted-foreground mb-4">{isError ? t('shop.unavailable') : 'Product niet gevonden 😢'}</p>
+          <p className="font-handwritten text-2xl text-muted-foreground mb-4">{slug === GIFT_CARD_SLUG ? t('giftCardTeaser.paused') : isError ? t('shop.unavailable') : 'Product niet gevonden 😢'}</p>
           <Link to="/shop" className="font-body text-primary hover:underline">← Terug naar shop</Link>
         </div>
       </main>

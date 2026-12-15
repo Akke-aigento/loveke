@@ -9,6 +9,7 @@ import type {
   CheckoutAddress,
 } from '@/integrations/sellqo/checkoutTypes';
 import { readDiscountLines, type DiscountLine } from '@/integrations/sellqo/types';
+import { readGiftCard } from '@/integrations/sellqo/giftCard';
 
 interface CheckoutContextType extends CheckoutState {
   startCheckout: (cartId: string) => Promise<boolean>;
@@ -19,6 +20,10 @@ interface CheckoutContextType extends CheckoutState {
   completeCheckout: (paymentMethodId: string) => Promise<void>;
   applyDiscount: (code: string) => Promise<boolean>;
   removeDiscount: () => Promise<void>;
+  applyGiftCard: (code: string) => Promise<string | null>;
+  removeGiftCard: () => Promise<void>;
+  /** Wat er na de cadeaukaart nog te betalen is. */
+  amountDue: number;
   goToStep: (step: number) => void;
   goBack: () => void;
   getSteps: () => { id: number; label: string }[];
@@ -41,6 +46,7 @@ const initialState: CheckoutState = {
   shippingCost: 0,
   discount: null,
   discountLines: [],
+  giftCard: null,
   total: 0,
   currency: 'EUR',
   currentStep: 1,
@@ -143,6 +149,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
         // Verzending is hier nog niet gekozen: totaal = subtotaal min korting.
         total: Math.max(0, (Number(data.subtotal) || 0) - (Number(data.discount_total) || 0)),
         discountLines: linesFrom(data, []),
+        giftCard: readGiftCard(data, null),
         currency: data.currency || 'EUR',
         customer: (data.customer as CheckoutCustomer) ?? null,
         reverseCharge: !!data.reverse_charge,
@@ -224,6 +231,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
           subtotal: custData.subtotal != null ? Number(custData.subtotal) : s.subtotal,
           total: custData.total != null ? Number(custData.total) : s.total,
           discountLines: linesFrom(custData, s.discountLines),
+          giftCard: readGiftCard(custData, s.giftCard),
           reverseCharge: !!custData.reverse_charge,
           vatText: custData.vat_text ?? null,
           vatRegime: custData.vat_regime ?? null,
@@ -261,6 +269,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
             subtotal: src.subtotal != null ? Number(src.subtotal) : s.subtotal,
             total: src.total != null ? Number(src.total) : s.total,
             discountLines: linesFrom(src, s.discountLines),
+            giftCard: readGiftCard(src, s.giftCard),
             items: Array.isArray(src.items) && src.items.length ? src.items : s.items,
             reverseCharge: src.reverse_charge != null ? !!src.reverse_charge : s.reverseCharge,
             vatText: src.vat_text !== undefined ? (src.vat_text ?? null) : s.vatText,
@@ -289,6 +298,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
           shippingCost: nextShipping,
           total: nextTotal,
           discountLines: linesFrom(src, s.discountLines),
+          giftCard: readGiftCard(src, s.giftCard),
           items: Array.isArray(src.items) && src.items.length ? src.items : s.items,
           reverseCharge: src.reverse_charge != null ? !!src.reverse_charge : s.reverseCharge,
           vatText: src.vat_text !== undefined ? (src.vat_text ?? null) : s.vatText,
@@ -325,6 +335,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
           shippingCost: nextShipping,
           total: nextTotal,
           discountLines: linesFrom(src, s.discountLines),
+          giftCard: readGiftCard(src, s.giftCard),
           items: Array.isArray(src.items) && src.items.length ? src.items : s.items,
           reverseCharge: src.reverse_charge != null ? !!src.reverse_charge : s.reverseCharge,
           vatText: src.vat_text !== undefined ? (src.vat_text ?? null) : s.vatText,
@@ -345,12 +356,23 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
     if (!state.cartId) return;
     setLoading(true);
     try {
-      const result = await checkoutFlowAPI.complete(state.cartId, paymentMethodId);
-      if (handleApiError(result)) { setLoading(false); return; }
+      const result = await checkoutFlowAPI.complete(state.cartId, paymentMethodId, state.giftCard ? state.giftCard.amount_due : undefined);
       const data = extractData<any>(result);
+      // Het saldo veranderde of de kaart is bezet: eerst het nieuwe bedrag tonen, anders blijft elke poging falen.
+      if (data?.success === false && String(data?.error?.code ?? '').startsWith('GIFT_CARD_')) {
+        const fresh = extractData<any>(await checkoutFlowAPI.getCart(state.cartId).catch(() => null));
+        if (fresh?.id) setState(s => ({ ...s, giftCard: readGiftCard({ ...fresh, cart_id: fresh.id }, s.giftCard) }));
+      }
+      if (handleApiError(data?.success === false ? data : result)) { setLoading(false); return; }
       console.log('[Checkout] complete response data:', JSON.stringify(data));
 
       switch (data.payment_type) {
+        case 'none':
+          // Alles betaald met de cadeaukaart (of korting): geen betaalpagina.
+          try { localStorage.removeItem('sellqo_cart_id'); } catch { /* noop */ }
+          queryClient.removeQueries({ queryKey: ['sellqo-cart'] });
+          navigate('/bedankt', { state: { orderNumber: data.order_number, total: data.total, currency: data.currency } });
+          break;
         case 'redirect':
           redirectingRef.current = true;
           window.location.href = data.checkout_url;
@@ -394,7 +416,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
       toast.error('Er ging iets mis bij het afronden. Probeer opnieuw.');
       setLoading(false);
     }
-  }, [state.cartId, navigate, handleApiError]);
+  }, [state.cartId, state.giftCard, navigate, handleApiError]);
 
   const applyDiscountFn = useCallback(async (code: string): Promise<boolean> => {
     if (!state.cartId) return false;
@@ -423,6 +445,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
               ? { code, amount: Number(data.discount_total) }
               : null),
         discountLines: linesFrom(data, s.discountLines),
+        giftCard: readGiftCard(data, s.giftCard),
         subtotal: data?.subtotal != null ? Number(data.subtotal) : s.subtotal,
         shippingCost: data?.shipping_cost != null ? Number(data.shipping_cost) : s.shippingCost,
         total: data?.total != null ? Number(data.total) : s.total,
@@ -443,6 +466,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
         ...s,
         discount: null,
         discountLines: linesFrom(data, s.discountLines.filter((d) => !d.code)),
+        giftCard: readGiftCard(data, s.giftCard),
         subtotal: data?.subtotal != null ? Number(data.subtotal) : s.subtotal,
         shippingCost: data?.shipping_cost != null ? Number(data.shipping_cost) : s.shippingCost,
         total: data?.total != null
@@ -450,6 +474,29 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
           : (Number(s.subtotal) || 0) + (Number(s.shippingCost) || 0),
       }));
     } catch { /* noop */ }
+  }, [state.cartId]);
+
+  // Geeft een foutmelding terug, of null als het lukte.
+  const applyGiftCard = useCallback(async (code: string): Promise<string | null> => {
+    if (!state.cartId) return 'Er ging iets mis. Probeer opnieuw.';
+    try {
+      const data = extractData<any>(await checkoutFlowAPI.applyGiftCard(state.cartId, code.trim()));
+      if (data?.success === false || !data?.gift_card) return data?.error?.message || 'Deze cadeaukaart kon niet toegepast worden.';
+      setState(s => ({ ...s, giftCard: readGiftCard(data, s.giftCard), availablePaymentMethods: data.available_payment_methods || s.availablePaymentMethods }));
+      return null;
+    } catch {
+      return 'Je cadeaukaart kon niet gecontroleerd worden. Probeer het zo opnieuw.';
+    }
+  }, [state.cartId]);
+
+  const removeGiftCard = useCallback(async () => {
+    if (!state.cartId) return;
+    try {
+      const data = extractData<any>(await checkoutFlowAPI.removeGiftCard(state.cartId));
+      setState(s => ({ ...s, giftCard: readGiftCard(data, s.giftCard), availablePaymentMethods: data?.available_payment_methods || s.availablePaymentMethods }));
+    } catch {
+      toast.error('Verbinding onderbroken. Probeer opnieuw.');
+    }
   }, [state.cartId]);
 
   const goToStep = useCallback((step: number) => {
@@ -486,6 +533,9 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CheckoutContextType>(() => ({
     ...state,
     total: computedTotal,
+    amountDue: state.giftCard ? Math.max(0, Math.round((computedTotal - state.giftCard.amount) * 100) / 100) : computedTotal,
+    applyGiftCard,
+    removeGiftCard,
     startCheckout,
     saveCustomer,
     saveAddress,
@@ -497,7 +547,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
     goToStep,
     goBack,
     getSteps,
-  }), [state, computedTotal, startCheckout, saveCustomer, saveAddress, saveCustomerAndAddress, selectShipping, completeCheckout, applyDiscountFn, removeDiscountFn, goToStep, goBack, getSteps]);
+  }), [state, computedTotal, startCheckout, saveCustomer, saveAddress, saveCustomerAndAddress, selectShipping, completeCheckout, applyDiscountFn, removeDiscountFn, applyGiftCard, removeGiftCard, goToStep, goBack, getSteps]);
 
   return <CheckoutContext.Provider value={value}>{children}</CheckoutContext.Provider>;
 }

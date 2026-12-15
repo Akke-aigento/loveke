@@ -4,7 +4,7 @@ import {
   giftCardsAPI, pagesAPI, navigationAPI, reviewsAPI, newsletterAPI,
   settingsAPI, searchAPI
 } from './api';
-import { extractSingle, sellqoFetch } from './client';
+import { extractArray, extractSingle, sellqoFetch } from './client';
 import { normalizeCart } from './normalizer';
 import type { Cart, ProductsParams } from './types';
 
@@ -27,7 +27,6 @@ export const sellqoKeys = {
     detail: (slug: string) => ['sellqo', 'categories', 'detail', slug] as const,
   },
   cart: (cartId: string) => ['sellqo', 'cart', cartId] as const,
-  giftCards: ['sellqo', 'gift-cards'] as const,
   pages: {
     all: ['sellqo', 'pages'] as const,
     detail: (slug: string) => ['sellqo', 'pages', 'detail', slug] as const,
@@ -55,6 +54,14 @@ export function useProducts(params?: ProductsParams) {
     queryKey: sellqoKeys.products.list(params),
     queryFn: () => productsAPI.getAll(params),
   });
+}
+
+export const GIFT_CARD_SLUG = 'loveke-cadeaukaart';
+
+/** CADEAU-PAUZE-1: SellQo beslist of de cadeaukaart te koop is (product actief). Geen schakelaar in de code. */
+export function useGiftCardAvailable(): boolean {
+  const { data } = useProducts({});
+  return extractArray(data).some((p) => (p as { slug?: string } | null)?.slug === GIFT_CARD_SLUG);
 }
 
 export function useProduct(slug: string) {
@@ -391,23 +398,14 @@ export function useCreateCheckout() {
 }
 
 // === GIFT CARD HOOKS ===
-export function useGiftCards() {
-  return useQuery({
-    queryKey: sellqoKeys.giftCards,
-    queryFn: giftCardsAPI.getAll,
-  });
-}
-
-export function usePurchaseGiftCard() {
-  return useMutation({
-    mutationFn: ({ amount, email, message }: { amount: number; email?: string; message?: string }) =>
-      giftCardsAPI.purchase(amount, email, message),
-  });
-}
-
 export function useCheckGiftCardBalance() {
   return useMutation({
-    mutationFn: (code: string) => giftCardsAPI.checkBalance(code),
+    mutationFn: async (code: string) => {
+      const raw = await giftCardsAPI.checkBalance(code);
+      const d = extractSingle<{ success?: boolean; balance?: number; expires_at?: string | null; error?: { message?: string } }>(raw);
+      if (!d || d.success === false || typeof d.balance !== 'number') throw new Error(d?.error?.message || 'Deze cadeaukaart bestaat niet of is niet meer geldig');
+      return { balance: d.balance, expires_at: d.expires_at ?? null };
+    },
   });
 }
 

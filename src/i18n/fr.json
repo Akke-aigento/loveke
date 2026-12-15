@@ -45,7 +45,8 @@
   },
   "giftCardTeaser": {
     "title": "Offrez un cadeau Loveke 🎁",
-    "cta": "Découvrir les cartes cadeaux"
+    "cta": "Découvrir les cartes cadeaux",
+    "paused": "Notre carte cadeau n'est pas en vente pour le moment. On y travaille 🧡"
   },
   "newsletter": {
     "title": "Restez dans la boucle !",

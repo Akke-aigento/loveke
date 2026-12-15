@@ -6,6 +6,7 @@ import { useSellQoCart } from '@/integrations/sellqo/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import { isGiftCardCode } from '@/integrations/sellqo/giftCard';
 
 export default function CartDrawer() {
   const { t } = useLanguage();
@@ -40,6 +41,10 @@ export default function CartDrawer() {
 
   const handleApplyDiscount = async () => {
     if (!discountCode.trim()) return;
+    if (isGiftCardCode(discountCode)) {
+      toast.info('Je cadeaukaart vul je in bij het afrekenen. 🎁');
+      return;
+    }
     setIsApplyingDiscount(true);
     try {
       await applyDiscount(discountCode.trim());
@@ -106,8 +111,8 @@ export default function CartDrawer() {
                       <div className="flex-1 min-w-0">
                         <p className="font-body font-semibold text-sm truncate">{item.title}</p>
                         <p className="text-xs text-muted-foreground">{item.variant_title}</p>
-                        {(item as any).gift_card_metadata?.recipient_name && (
-                          <p className="text-xs text-muted-foreground">🎁 Voor: {(item as any).gift_card_metadata.recipient_name} ({(item as any).gift_card_metadata.recipient_email})</p>
+                        {item.gift_card?.recipient_name && (
+                          <p className="text-xs text-muted-foreground break-words">🎁 Voor: {item.gift_card.recipient_name} ({item.gift_card.recipient_email})</p>
                         )}
                         <p className="text-sm font-bold text-primary mt-1">€{(item.price ?? 0).toFixed(2)}</p>
                         <div className="flex items-center gap-2 mt-2">

@@ -186,3 +186,11 @@ changelog-keys.
 - Productfoto's uit SellQo-storage via de Lovable-agent naar `marketing/product-photos/` (19 PNG's, 0,9 credits; enkel bestanden, geen code).
 - `marketing/instagram/`: huisstijl (`brand.css` + lokale fonts), de launchweek als HTML-bronnen, `render.mjs` (Playwright → JPG), `README.md` met de weekroutine, `log.md`.
 - Post-kit (downloads + captions per dag): https://claude.ai/artifact/VgL27QQ5XbZc2rbLQ92enQ. Reminders 16–23 okt als geplande taken (17:45), wekelijkse taak "Loveke IG: weekcontent" (zondag 9:50, vanaf de week van 26 okt).
+
+## GIFTCARD-WEB-1 — de cadeaukaart werkt echt (15-12-2026)
+
+- **Was:** de kaart kwam aan €0 in het mandje, na betaling kwam er geen code en geen mail, en saldo of inwisselen bestond niet. 0 kaarten verkocht.
+- **Nu:** bedragen en geldigheid komen uit SellQo (`product.gift_card`), de kaart krijgt een ontvanger en wordt apart afgerekend. Inwisselen gaat in het kortingsveld van de checkout (code begint met `GC-`). Dekt de kaart alles, dan is er geen betaalstap. Saldo nakijken kan onderaan de cadeaukaartpagina.
+- **Proxy ongewijzigd:** `/gift_card_balance`, `/cart_apply_gift_card` en `/cart_remove_gift_card` lopen via de algemene doorgave.
+- De teaser op de homepage en de footerlink volgen het SellQo-product (`useGiftCardAvailable`): product inactief = weg, zonder schakelaar in de code.
+- Werking en databank: `docs/role-audit.md` in de sellqo-repo, GIFTCARD-WEB-1.

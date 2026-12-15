@@ -4,6 +4,7 @@ import USPMarquee from '@/components/USPMarquee';
 import FeaturedProducts from '@/components/FeaturedProducts';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useGiftCardAvailable } from '@/integrations/sellqo/hooks';
 import { motion } from 'framer-motion';
 import wall1 from '@/assets/comic/strip-1.webp';
 import wall2 from '@/assets/comic/strip-5.webp';
@@ -18,6 +19,7 @@ const NewsletterSignup = lazy(() => import('@/components/NewsletterSignup'));
 
 const Index = () => {
   const { t } = useLanguage();
+  const giftCardAvailable = useGiftCardAvailable();
 
   return (
     <main>
@@ -29,23 +31,25 @@ const Index = () => {
       <FeaturedProducts />
 
       {/* Gift Card Teaser */}
-      <section className="py-12 px-4">
-        <div className="container mx-auto max-w-xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <Link
-              to="/shop/loveke-cadeaukaart"
-              className="block text-center bg-accent/20 border-2 border-accent rounded-2xl p-6 hover:scale-105 transition-transform shadow-sticker"
+      {giftCardAvailable && (
+        <section className="py-12 px-4">
+          <div className="container mx-auto max-w-xl">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
             >
-              <span className="font-display text-xl">{t('giftCardTeaser.title')}</span>
-              <span className="block font-body text-sm text-muted-foreground mt-1">{t('giftCardTeaser.cta')} →</span>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+              <Link
+                to="/shop/loveke-cadeaukaart"
+                className="block text-center bg-accent/20 border-2 border-accent rounded-2xl p-6 hover:scale-105 transition-transform shadow-sticker"
+              >
+                <span className="font-display text-xl">{t('giftCardTeaser.title')}</span>
+                <span className="block font-body text-sm text-muted-foreground mt-1">{t('giftCardTeaser.cta')} →</span>
+              </Link>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* Loveke-muur: vier strippagina's als voorproefje (LOVEKE-LAUNCH-1, vervangt de emoji-plaatshouders) */}
       <section className="py-16 px-4">

@@ -24,9 +24,22 @@ export interface Product {
   reviews_summary?: ReviewsSummary;
   related_products?: string[];
   size_guide?: ProductSizeGuide | null;
+  /** Enkel bij een cadeaukaart: bedragen en geldigheid zoals in SellQo ingesteld. */
+  gift_card?: GiftCardConfig | null;
   created_at: string;
   updated_at: string;
 }
+
+export interface GiftCardConfig {
+  denominations: number[];
+  allow_custom: boolean;
+  min_amount: number;
+  max_amount: number;
+  expiry_months: number | null;
+}
+
+/** Cadeaukaart waarmee de klant betaalt (total blijft het volle bedrag, amount_due is de rest). */
+export interface AppliedGiftCard { hint: string; amount: number; amount_due: number; valid: boolean }
 
 export interface SizeGuideValue {
   size?: string;
@@ -107,6 +120,8 @@ export interface CartItem {
   quantity: number;
   image?: string;
   max_quantity?: number;
+  /** Enkel bij een cadeaukaart. */
+  gift_card?: { recipient_name: string | null; recipient_email: string | null; send_date: string | null } | null;
 }
 
 export interface Cart {

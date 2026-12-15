@@ -40,7 +40,15 @@ export const checkoutFlowAPI = {
       body: JSON.stringify({ cart_id: cartId, shipping_method_id: shippingMethodId }),
     }),
 
-  complete: (cartId: string, paymentMethodId: string) =>
+  getCart: (cartId: string) => sellqoFetch<unknown>(`/cart/${cartId}`),
+
+  applyGiftCard: (cartId: string, code: string) =>
+    sellqoFetch<unknown>('/cart_apply_gift_card', { method: 'POST', body: JSON.stringify({ cart_id: cartId, code }) }),
+
+  removeGiftCard: (cartId: string) =>
+    sellqoFetch<unknown>('/cart_remove_gift_card', { method: 'POST', body: JSON.stringify({ cart_id: cartId }) }),
+
+  complete: (cartId: string, paymentMethodId: string, expectedDue?: number) =>
     sellqoFetch<{ success: boolean; data: CheckoutCompleteResponse }>('/checkout/complete', {
       method: 'POST',
       body: JSON.stringify({
@@ -48,6 +56,7 @@ export const checkoutFlowAPI = {
         payment_method_id: paymentMethodId,
         success_url: SUCCESS_URL,
         cancel_url: CANCEL_URL,
+        ...(expectedDue != null ? { expected_due: expectedDue } : {}),
       }),
     }),
 

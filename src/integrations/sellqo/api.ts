@@ -5,7 +5,6 @@ import type {
   Category,
   Cart,
   CheckoutSession,
-  GiftCard,
   Page,
   NavigationMenu,
   Review,
@@ -132,23 +131,10 @@ export const checkoutAPI = {
 };
 
 // === GIFT CARDS ===
+// Paden met een underscore: de proxy geeft die ongewijzigd door als actie van storefront-api.
 export const giftCardsAPI = {
-  getAll: () => sellqoFetch<GiftCard[]>("/gift-cards"),
-
-  purchase: (amount: number, recipient_email?: string, message?: string) =>
-    sellqoFetch<GiftCard>("/gift-cards/purchase", {
-      method: "POST",
-      body: JSON.stringify({ amount, recipient_email, message }),
-    }),
-
   checkBalance: (code: string) =>
-    sellqoFetch<{ balance: number; currency: string }>("/gift-cards/balance", {
-      method: "POST",
-      body: JSON.stringify({ code }),
-    }),
-
-  redeem: (cartId: string, code: string) =>
-    sellqoFetch<Cart>(`/cart/${cartId}/gift-card`, {
+    sellqoFetch<{ balance: number; currency: string; expires_at: string | null }>("/gift_card_balance", {
       method: "POST",
       body: JSON.stringify({ code }),
     }),

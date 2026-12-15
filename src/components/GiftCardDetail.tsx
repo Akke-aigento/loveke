@@ -6,7 +6,8 @@ import { useCheckGiftCardBalance } from '@/integrations/sellqo/hooks';
 import type { Product } from '@/integrations/sellqo/types';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const PRESET_AMOUNTS = [5, 10, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100];
+const DEFAULTS = { denominations: [25, 50, 100], allow_custom: false, min_amount: 5, max_amount: 500, expiry_months: null as number | null };
+const euro = (n: number) => `€${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 interface GiftCardDetailProps {
   product: Product;
@@ -18,11 +19,14 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
   const { t } = useLanguage();
   const { addItem } = useSellQoCart();
   const checkBalance = useCheckGiftCardBalance();
+  // Bedragen en geldigheid komen uit SellQo: de server aanvaardt enkel wat daar ingesteld is.
+  const config = product.gift_card ?? DEFAULTS;
+  const amounts = [...config.denominations].sort((a, b) => a - b);
 
   // Step 1: Amount
-  const [selectedAmount, setSelectedAmount] = useState(25);
+  const [selectedAmount, setSelectedAmount] = useState(() => amounts.find(a => a >= 25) ?? amounts[0] ?? 0);
   const [customAmount, setCustomAmount] = useState('');
-  const [useCustom, setUseCustom] = useState(false);
+  const [useCustom, setUseCustom] = useState(amounts.length === 0);
 
   // Step 2: Recipient
   const [recipientName, setRecipientName] = useState('');
@@ -35,17 +39,21 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
 
   // Balance checker
   const [balanceCode, setBalanceCode] = useState('');
-  const [balanceResult, setBalanceResult] = useState<{ balance: number; currency: string } | null>(null);
+  const [balanceResult, setBalanceResult] = useState<{ balance: number; expires_at: string | null } | null>(null);
+  const [balanceError, setBalanceError] = useState('');
+  const [isAdding, setIsAdding] = useState(false);
 
-  const activeAmount = useCustom ? (parseFloat(customAmount) || 0) : selectedAmount;
+  const activeAmount = useCustom ? (Math.round((parseFloat(customAmount) || 0) * 100) / 100) : selectedAmount;
   const mainImage = product.images?.[0]?.url;
 
-  const canProceedStep1 = activeAmount > 0;
+  const customOutOfRange = useCustom && customAmount !== '' && (activeAmount < config.min_amount || activeAmount > config.max_amount);
+  const canProceedStep1 = activeAmount > 0 && !customOutOfRange;
   const canProceedStep2 = recipientName.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail);
 
-  const handleAddToCart = () => {
-    if (activeAmount <= 0) return;
-    addItem({
+  const handleAddToCart = async () => {
+    if (activeAmount <= 0 || isAdding) return;
+    setIsAdding(true);
+    const ok = await addItem({
       product_id: product.id,
       title: product.title,
       variant_title: `€${activeAmount.toFixed(2)}`,
@@ -60,6 +68,8 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
         send_date: sendDate || null,
       },
     });
+    setIsAdding(false);
+    if (!ok) return; // ingevulde gegevens blijven staan
     // Reset flow
     setStep(1);
     setRecipientName('');
@@ -69,12 +79,14 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
   };
 
   const handleCheckBalance = async () => {
-    if (!balanceCode) return;
+    if (!balanceCode.trim()) return;
+    setBalanceError('');
     try {
       const result = await checkBalance.mutateAsync(balanceCode);
       setBalanceResult(result);
-    } catch {
+    } catch (e) {
       setBalanceResult(null);
+      setBalanceError(e instanceof Error && e.message !== 'NETWORK_ERROR' && !e.message.startsWith('{') ? e.message : 'Het saldo kon niet opgehaald worden. Probeer het zo opnieuw.');
     }
   };
 
@@ -162,7 +174,7 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
                 >
                   <span className="font-body font-semibold text-sm mb-3 block">Kies je bedrag</span>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {PRESET_AMOUNTS.map(amount => (
+                    {amounts.map(amount => (
                       <button
                         key={amount}
                         onClick={() => { setSelectedAmount(amount); setUseCustom(false); }}
@@ -172,35 +184,43 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
                             : 'border-border hover:border-foreground'
                         }`}
                       >
-                        €{amount}
+                        {euro(amount)}
                       </button>
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 mb-6">
-                    <button
-                      onClick={() => setUseCustom(true)}
-                      className={`px-4 py-2 rounded-lg border-2 font-body text-sm transition-all ${
-                        useCustom ? 'border-foreground bg-foreground text-background' : 'border-border hover:border-foreground'
-                      }`}
-                    >
-                      Ander bedrag
-                    </button>
-                    {useCustom && (
-                      <div className="flex items-center border-2 border-foreground rounded-lg overflow-hidden">
-                        <span className="px-3 py-2 bg-muted font-body text-sm">€</span>
-                        <input
-                          type="number"
-                          min="1"
-                          max="500"
-                          value={customAmount}
-                          onChange={e => setCustomAmount(e.target.value)}
-                          placeholder="0"
-                          className="w-20 px-2 py-2 font-body text-sm bg-background focus:outline-none"
-                        />
-                      </div>
-                    )}
-                  </div>
+                  {config.allow_custom && (
+                    <div className="flex items-center gap-3 mb-6">
+                      <button
+                        onClick={() => setUseCustom(true)}
+                        className={`px-4 py-2 rounded-lg border-2 font-body text-sm transition-all ${
+                          useCustom ? 'border-foreground bg-foreground text-background' : 'border-border hover:border-foreground'
+                        }`}
+                      >
+                        Ander bedrag
+                      </button>
+                      {useCustom && (
+                        <div className="flex items-center border-2 border-foreground rounded-lg overflow-hidden">
+                          <span className="px-3 py-2 bg-muted font-body text-sm">€</span>
+                          <input
+                            type="number"
+                            min={config.min_amount}
+                            max={config.max_amount}
+                            step="0.01"
+                            inputMode="decimal"
+                            aria-label="Eigen bedrag in euro"
+                            value={customAmount}
+                            onChange={e => setCustomAmount(e.target.value)}
+                            placeholder="0"
+                            className="w-20 px-2 py-2 font-body text-sm bg-background focus:outline-none"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {customOutOfRange && (
+                    <p className="font-body text-sm text-destructive mb-4">Kies een bedrag tussen {euro(config.min_amount)} en {euro(config.max_amount)}.</p>
+                  )}
 
                   <div className="mb-6 p-4 rounded-xl bg-muted/50 border border-border">
                     <span className="font-body text-sm text-muted-foreground">Geselecteerd bedrag:</span>
@@ -343,6 +363,7 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
                     </button>
                     <button
                       onClick={handleAddToCart}
+                      disabled={isAdding}
                       className="flex-1 py-4 rounded-xl font-display text-lg gradient-warm text-primary-foreground shadow-sticker hover:scale-105 transition-transform"
                     >
                       {t('product.addToCart')} 🎁
@@ -351,7 +372,7 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
 
                   {/* USP badges */}
                   <div className="flex flex-wrap gap-2 mt-6">
-                    {['Digitale levering', 'Direct bruikbaar', 'Geldig 1 jaar'].map(usp => (
+                    {['Per e-mail', 'Te gebruiken op de hele shop', config.expiry_months ? (config.expiry_months % 12 === 0 ? `${config.expiry_months / 12} jaar geldig` : `${config.expiry_months} maanden geldig`) : 'Onbeperkt geldig'].map(usp => (
                       <span key={usp} className="px-3 py-1 rounded-full bg-card border border-border font-body text-xs">
                         {usp}
                       </span>
@@ -371,8 +392,9 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
               type="text"
               value={balanceCode}
               onChange={e => setBalanceCode(e.target.value)}
-              placeholder="Vul je cadeaukaartcode in"
-              className="flex-1 px-4 py-3 rounded-xl border-2 border-border bg-background font-body focus:outline-none focus:border-foreground"
+              placeholder="GC-XXXX-XXXX-XXXX"
+              aria-label="Code van je cadeaukaart"
+              className="flex-1 min-w-0 px-4 py-3 rounded-xl border-2 border-border bg-background font-body focus:outline-none focus:border-foreground"
             />
             <button
               onClick={handleCheckBalance}
@@ -385,8 +407,13 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
           {balanceResult && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-center font-display text-lg">
               Saldo: €{balanceResult.balance.toFixed(2)}
+              {balanceResult.expires_at && (
+                <span className="block font-body text-sm text-muted-foreground">Geldig tot {new Date(balanceResult.expires_at).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+              )}
             </motion.p>
           )}
+          {balanceError && <p className="mt-4 text-center font-body text-sm text-destructive">{balanceError}</p>}
+          <p className="mt-4 text-center font-body text-sm text-muted-foreground">Gebruiken? Vul de code in bij het afrekenen.</p>
         </div>
       </div>
     </main>

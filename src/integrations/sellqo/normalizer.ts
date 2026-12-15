@@ -79,6 +79,7 @@ export function normalizeProduct(raw: any): Product {
     seo: raw.seo || undefined,
     related_products: raw.related_products?.map?.((rp: any) => rp.slug || rp.id || rp) || undefined,
     size_guide: raw.size_guide ?? null,
+    gift_card: raw.gift_card ?? null,
     created_at: raw.created_at || '',
     updated_at: raw.updated_at || '',
   };
@@ -136,6 +137,7 @@ export function normalizeCartItem(raw: any): CartItem {
     quantity: raw.quantity ?? 1,
     image: raw.image || raw.product?.image || raw.product?.images?.[0] || undefined,
     max_quantity: raw.max_quantity ?? undefined,
+    gift_card: raw.gift_card ?? null,
   };
 }
 

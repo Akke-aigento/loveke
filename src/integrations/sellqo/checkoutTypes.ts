@@ -1,4 +1,4 @@
-import type { DiscountLine } from './types';
+import type { AppliedGiftCard, DiscountLine } from './types';
 // Checkout flow types — separate from main types to keep files focused
 
 import type { CartItem } from './types';
@@ -43,7 +43,7 @@ export interface QRData {
 }
 
 export interface CheckoutCompleteResponse {
-  payment_type: 'redirect' | 'manual' | 'qr';
+  payment_type: 'redirect' | 'manual' | 'qr' | 'none';
   order_number: string;
   total: number;
   currency: string;
@@ -89,6 +89,8 @@ export interface CheckoutState {
   discount: { code: string; amount: number } | null;
   /** Alle kortingen volgens de server (codes én automatische acties). */
   discountLines: DiscountLine[];
+  /** Cadeaukaart waarmee betaald wordt; total blijft het volle bedrag. */
+  giftCard: AppliedGiftCard | null;
   total: number;
   currency: string;
   currentStep: number;

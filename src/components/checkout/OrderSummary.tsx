@@ -2,22 +2,31 @@ import { useState } from 'react';
 import { useCheckout } from '@/contexts/CheckoutContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Input } from '@/components/ui/input';
-import { Tag, ChevronDown, ChevronUp, ShoppingBag } from 'lucide-react';
+import { Tag, ChevronDown, ChevronUp, Gift, ShoppingBag } from 'lucide-react';
+import { isGiftCardCode } from '@/integrations/sellqo/giftCard';
 
 export default function OrderSummary() {
-  const { items, subtotal, shippingCost, discount, discountLines, total, applyDiscount, removeDiscount, currentStep, reverseCharge, vatText } = useCheckout();
+  const { items, subtotal, shippingCost, discount, discountLines, total, applyDiscount, removeDiscount, giftCard, amountDue, applyGiftCard, removeGiftCard, currentStep, reverseCharge, vatText } = useCheckout();
   const { t } = useLanguage();
   const [discountCode, setDiscountCode] = useState('');
   const [isApplying, setIsApplying] = useState(false);
   const [discountError, setDiscountError] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
 
+  // Op een cadeaukaart geldt geen code, en je koopt ze niet met een andere cadeaukaart.
+  const onlyGiftCards = items.length > 0 && items.every(i => !!i.gift_card);
+
   const handleApply = async () => {
     if (!discountCode.trim()) return;
     setIsApplying(true);
     setDiscountError('');
-    const ok = await applyDiscount(discountCode.trim());
-    if (!ok) setDiscountError('Ongeldige kortingscode');
+    if (isGiftCardCode(discountCode)) {
+      const error = await applyGiftCard(discountCode);
+      if (error) setDiscountError(error); else setDiscountCode('');
+    } else {
+      const ok = await applyDiscount(discountCode.trim());
+      if (!ok) setDiscountError('Ongeldige kortingscode'); else setDiscountCode('');
+    }
     setIsApplying(false);
   };
 
@@ -33,7 +42,7 @@ export default function OrderSummary() {
           <ShoppingBag size={18} /> Bestelling ({items.length})
         </span>
         <div className="flex items-center gap-2">
-          <span className="font-bold text-primary">€{total.toFixed(2)}</span>
+          <span className="font-bold text-primary">€{amountDue.toFixed(2)}</span>
           {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
         </div>
       </button>
@@ -75,8 +84,24 @@ export default function OrderSummary() {
           })}
         </div>
 
-        {/* Discount code */}
-        {!discount ? (
+        {/* Kortingscode of cadeaukaart: één veld, want de klant weet niet altijd wat hij kreeg */}
+        {discount && (
+          <div className="flex items-center justify-between p-2 rounded-md bg-primary/10 border border-primary/20 mb-4">
+            <span className="flex items-center gap-1.5 text-sm text-primary font-medium">
+              <Tag size={14} /> ✓ "{discount.code}"
+            </span>
+            <button onClick={removeDiscount} aria-label="Kortingscode verwijderen" className="text-muted-foreground hover:text-destructive transition-colors text-lg leading-none px-1">×</button>
+          </div>
+        )}
+        {giftCard && (
+          <div className="flex items-center justify-between p-2 rounded-md bg-primary/10 border border-primary/20 mb-4">
+            <span className="flex items-center gap-1.5 text-sm text-primary font-medium">
+              <Gift size={14} /> {giftCard.valid ? `Cadeaukaart ···${giftCard.hint}` : 'Cadeaukaart niet meer bruikbaar'}
+            </span>
+            <button onClick={removeGiftCard} aria-label="Cadeaukaart verwijderen" className="text-muted-foreground hover:text-destructive transition-colors text-lg leading-none px-1">×</button>
+          </div>
+        )}
+        {!(discount && giftCard) && !onlyGiftCards && (
           <div className="mb-4">
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -84,7 +109,8 @@ export default function OrderSummary() {
                 <Input
                   value={discountCode}
                   onChange={e => { setDiscountCode(e.target.value); setDiscountError(''); }}
-                  placeholder="Kortingscode"
+                  placeholder="Code of cadeaukaart"
+                  aria-label="Kortingscode of cadeaukaart"
                   className="pl-9 h-9 text-sm"
                   onKeyDown={e => e.key === 'Enter' && handleApply()}
                 />
@@ -95,13 +121,6 @@ export default function OrderSummary() {
               </button>
             </div>
             {discountError && <p className="text-xs text-destructive mt-1">{discountError}</p>}
-          </div>
-        ) : (
-          <div className="flex items-center justify-between p-2 rounded-md bg-primary/10 border border-primary/20 mb-4">
-            <span className="flex items-center gap-1.5 text-sm text-primary font-medium">
-              <Tag size={14} /> ✓ "{discount.code}"
-            </span>
-            <button onClick={removeDiscount} className="text-muted-foreground hover:text-destructive transition-colors text-lg leading-none px-1">×</button>
           </div>
         )}
 
@@ -126,13 +145,26 @@ export default function OrderSummary() {
 
           <div className="flex justify-between text-sm">
             <span>Verzending</span>
-            <span>{currentStep < 2 ? 'Wordt berekend' : shippingCost === 0 ? '🎉 Gratis!' : `€${shippingCost.toFixed(2)}`}</span>
+            <span>{onlyGiftCards ? 'Per e-mail' : currentStep < 2 ? 'Wordt berekend' : shippingCost === 0 ? '🎉 Gratis!' : `€${shippingCost.toFixed(2)}`}</span>
           </div>
 
           <div className="flex justify-between text-base font-bold border-t border-border pt-2">
             <span>Totaal</span>
             <span className="text-primary">€{total.toFixed(2)}</span>
           </div>
+
+          {giftCard && giftCard.amount > 0 && (
+            <>
+              <div className="flex justify-between text-sm text-primary">
+                <span>Cadeaukaart</span>
+                <span>-€{(total - amountDue).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-base font-bold">
+                <span>Nog te betalen</span>
+                <span className="text-primary">€{amountDue.toFixed(2)}</span>
+              </div>
+            </>
+          )}
 
           {reverseCharge && (
             <div className="pt-2 border-t border-border space-y-1">

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Music } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useLegalPages, useStorefrontSettings } from '@/integrations/sellqo/hooks';
+import { useGiftCardAvailable, useLegalPages, useStorefrontSettings } from '@/integrations/sellqo/hooks';
 import { extractSingle } from '@/integrations/sellqo/client';
 
 export default function Footer() {
   const { t, locale } = useLanguage();
+  const giftCardAvailable = useGiftCardAvailable();
   const { data: legalPages, isError: legalError } = useLegalPages();
   const { data: settingsData } = useStorefrontSettings();
   const settings = (extractSingle(settingsData) ?? settingsData) as any;
@@ -57,7 +58,9 @@ export default function Footer() {
             <h4 className="font-display text-sm mb-3">{t('footer.shop')}</h4>
             <div className="flex flex-col gap-2 text-sm opacity-70 font-body">
               <Link to="/shop" className="hover:text-primary transition-colors">{t('footer.allProducts')}</Link>
-              <Link to="/shop/loveke-cadeaukaart" className="hover:text-primary transition-colors">{t('footer.giftCards')}</Link>
+              {giftCardAvailable && (
+                <Link to="/shop/loveke-cadeaukaart" className="hover:text-primary transition-colors">{t('footer.giftCards')}</Link>
+              )}
             </div>
           </div>
 

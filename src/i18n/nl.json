@@ -45,7 +45,8 @@
   },
   "giftCardTeaser": {
     "title": "Geef een Loveke cadeau 🎁",
-    "cta": "Ontdek cadeaubonnen"
+    "cta": "Ontdek cadeaubonnen",
+    "paused": "Onze cadeaukaart is even niet te koop. We werken eraan 🧡"
   },
   "newsletter": {
     "title": "Blijf in de loop!",

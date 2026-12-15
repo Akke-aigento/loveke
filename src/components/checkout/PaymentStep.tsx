@@ -15,7 +15,7 @@ const SORT_ORDER: Record<string, number> = {
 };
 
 export default function PaymentStep() {
-  const { availablePaymentMethods, completeCheckout, isLoading, selectedPaymentMethod, goBack, total } = useCheckout();
+  const { availablePaymentMethods, completeCheckout, isLoading, selectedPaymentMethod, goBack, amountDue } = useCheckout();
   const [selected, setSelected] = useState(selectedPaymentMethod || '');
   const [isMobile, setIsMobile] = useState(false);
 
@@ -38,13 +38,19 @@ export default function PaymentStep() {
     [availablePaymentMethods, isMobile]
   );
 
+  // Dekt de cadeaukaart alles, dan valt er niets meer te kiezen.
+  const paidByGiftCard = amountDue <= 0;
+  // Een cadeaukaart toevoegen kan de gekozen methode (overschrijving) uitschakelen.
+  const selectedVisible = visibleMethods.some(m => m.method === selected);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selected) return;
+    if (paidByGiftCard) return completeCheckout('gift_card');
+    if (!selectedVisible) return;
     await completeCheckout(selected);
   };
 
-  const displayTotal = Number(total) || 0;
+  const displayTotal = Number(amountDue) || 0;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -55,7 +61,11 @@ export default function PaymentStep() {
         <h2 className="font-display text-xl">Betaling</h2>
       </div>
 
-      <div className="space-y-3">
+      {paidByGiftCard && (
+        <p className="p-4 rounded-xl border-2 border-primary bg-primary/5 text-sm font-semibold">🎁 Je cadeaukaart betaalt alles. Je hoeft niets meer te kiezen.</p>
+      )}
+
+      <div className={paidByGiftCard ? 'hidden' : 'space-y-3'}>
         {visibleMethods.map(method => {
           const isSelected = selected === method.method;
           const isQR = method.method === 'bank_transfer';
@@ -88,7 +98,7 @@ export default function PaymentStep() {
         })}
       </div>
 
-      <button type="submit" disabled={isLoading || !selected}
+      <button type="submit" disabled={isLoading || (!paidByGiftCard && !selectedVisible)}
         className="w-full py-3 rounded-xl font-display text-lg gradient-warm text-primary-foreground shadow-sticker hover:scale-105 transition-transform disabled:opacity-50">
         {isLoading ? 'Bestelling verwerken...' : `Bestelling plaatsen — €${displayTotal.toFixed(2)}`}
       </button>
