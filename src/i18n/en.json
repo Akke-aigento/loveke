@@ -92,7 +92,10 @@
     "discountPlaceholder": "Discount code",
     "apply": "Apply",
     "checkout": "Checkout",
-    "remove": "Remove"
+    "remove": "Remove",
+    "christmasNotice": "Order now and your parcel may only arrive after Christmas.",
+    "christmasSure": "Want to be sure it's on time?",
+    "christmasGiftCard": "Give a digital gift card."
   },
   "checkout": {
     "phoneRequired": "Phone number is required",
