@@ -1,4 +1,11 @@
 
+## XMAS-DELIVERY-1 — verbetering (tenant-zichtbaar)
+
+- **NL:** Het mandje en de betaalstap tonen nu de levertijd (5 tot 20 werkdagen, gratis verzending). Tot en met 24 december staat er ook een Kerstmelding met een link naar de digitale cadeaukaart. Enkel bij producten die verzonden worden.
+- **EN:** The cart and the payment step now show the delivery time (5 to 20 working days, free shipping). Until 24 December there is also a Christmas notice linking to the digital gift card. Only for items that are shipped.
+- **FR:** Le panier et l'étape de paiement affichent désormais le délai de livraison (5 à 20 jours ouvrables, livraison gratuite). Jusqu'au 24 décembre, un message de Noël renvoie aussi vers la carte cadeau numérique. Uniquement pour les articles expédiés.
+- **DE:** Warenkorb und Zahlungsschritt zeigen jetzt die Lieferzeit (5 bis 20 Werktage, kostenloser Versand). Bis zum 24. Dezember erscheint außerdem ein Weihnachtshinweis mit Link zur digitalen Geschenkkarte. Nur für Artikel, die versendet werden.
+
 ## LOVEKE-SIZEGUIDE-3 — verbetering (tenant-zichtbaar)
 
 - **NL:** Elke maattabel staat nu in hetzelfde, duidelijke Loveke-formaat (breedte, lengte, mouw, borstomtrek in hele cm) met een schema dat toont waar je meet. Vul de breedte van je eigen shirt in en de maat die het dichtst zit, licht meteen op.

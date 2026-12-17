@@ -92,7 +92,10 @@
     "discountPlaceholder": "Kortingscode",
     "apply": "Toepassen",
     "checkout": "Afrekenen",
-    "remove": "Verwijder"
+    "remove": "Verwijder",
+    "christmasNotice": "Bestel je nu, dan komt je pakje misschien pas na Kerst aan.",
+    "christmasSure": "Zeker op tijd?",
+    "christmasGiftCard": "Geef een digitale cadeaukaart."
   },
   "checkout": {
     "phoneRequired": "Telefoonnummer is verplicht",

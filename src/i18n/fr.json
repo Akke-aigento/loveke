@@ -92,7 +92,10 @@
     "discountPlaceholder": "Code promo",
     "apply": "Appliquer",
     "checkout": "Payer",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "christmasNotice": "Si vous commandez maintenant, votre colis risque d'arriver après Noël.",
+    "christmasSure": "Vous voulez être sûr qu'il arrive à temps ?",
+    "christmasGiftCard": "Offrez une carte cadeau numérique."
   },
   "checkout": {
     "phoneRequired": "Le numéro de téléphone est obligatoire",
