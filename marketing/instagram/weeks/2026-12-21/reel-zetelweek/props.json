@@ -1,0 +1,56 @@
+{
+ "brand": "loveke",
+ "hook": "Tussen Kerst en Nieuwjaar weet niemand welke dag het is.",
+ "transition": "cut",
+ "captionStyle": "pop",
+ "scenes": [
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r0-hook.jpg",
+   "dur": 2.8,
+   "move": "in"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r1-dag.jpg",
+   "dur": 3.077,
+   "move": "in",
+   "caption": "Koffie? Of al een pintje?"
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r2-hoodie.jpg",
+   "dur": 3.077,
+   "move": "up",
+   "caption": "Dag drie in dezelfde hoodie."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r3-koffie.jpg",
+   "dur": 3.077,
+   "move": "left",
+   "caption": "Ontbijt om twaalf uur."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r4-pet.jpg",
+   "dur": 3.077,
+   "move": "in",
+   "caption": "Haar wassen? Morgen. Pet op."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r5-lachen.jpg",
+   "dur": 3.077,
+   "move": "in",
+   "caption": "Niks moeten. Samen niksen."
+  },
+  {
+   "type": "image",
+   "src": "loveke/instagram/weeks/2026-12-21/reel-zetelweek/r6-eind.jpg",
+   "dur": 4.6,
+   "move": "in"
+  }
+ ],
+ "music": "loveke/music/lo-fi-late-bus.mp3"
+}
