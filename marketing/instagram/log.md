@@ -251,3 +251,5 @@ Drie vragen:
 Geen links met UTM (enkel "loveke.be" als tekst). Geen songvoorstellen (optioneel).
 
 Nog niet gebruikt: tanktop (voorjaar), maatgids (wacht op echte foto's), kids-hoodie. Alle verhaalmomenten (strip 1 en 2) zijn de voorbije 5 weken verteld: vanaf januari is nieuw materiaal nodig.
+
+SellQo (20-12): 4 rijen ingevoegd (post 1dcd6c9c, story a1e67d02 `manual`/`sticker`, carrousel 7073c71a, reel 58bb2f43 met Late Bus), de rest op `pending_approval`; recepten via raw-URL van commit 958a860 opgehaald (pg_net). Urencontrole: geen dubbels. Melding `social_posts_ready` verstuurd. Eindscores na fixes: post 10, story 10, carrousel 11, reel 11.
