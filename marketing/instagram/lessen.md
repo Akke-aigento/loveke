@@ -6,20 +6,22 @@ Doorstreepte regels (`~~…~~`) of regels met `(Akke: nee)` worden nooit meer ge
 ## Actief
 
 - 2026-11-23 · Akke wil geen echte foto's in de beelden (2× opnieuw laten maken op 22-11: reel-montage "andere beelden gebruiken, geen echte foto's" en foto "liefst geen echte foto") · actief: signaal van Akke
-- 2026-12-14 · format `strip` scoort het hoogst van de formats met ≥3 posts (26,2 vs merkgemiddelde 13,8; 7 posts), productfoto 18,0 (6), carousel-strip 16,2 (4; 08-12: 8,3 bij bereik 13) · voorlopig: bereik meestal <20 per beeld, één like = 5–15 punten
-- 2026-12-14 · hook `verhaal` (20,3; 11 posts) en `statement` (18,8; 15 posts) scoren boven het merkgemiddelde (13,8) · voorlopig, zelfde kanttekening
-- 2026-12-14 · cta `reageren` doet het beter dan geen cta en dan `link` (15,8 vs 7,1 vs 7,4; 27/8/5 posts) · voorlopig
-- 2026-12-14 · hooks `vraag` (0,0; 3 posts), `grap` (0,0; 4 posts) en `cijfer` (4,4; 3 posts) scoren het laagst, pijler `merk` ook laag (8,7; 7 posts) · voorlopig: minder vaak, of anders brengen
-- 2026-12-14 · reels halen het meeste bereik (gem. 49) maar de laagste score (2,8; 14 posts) tegenover carrousels (21,0; 6 posts) en beelden (20,2; 20 posts) · voorlopig: reels voor bereik, beelden en carrousels voor interactie
-- 2026-12-14 · `exploit`-posts scoren 1,7× hoger dan `explore` (21,3 vs 12,5; 12 vs 27 posts), `test` het laagst (5,6; 7 posts, geboortekaartje 10-12: 0) · voorlopig: de bewezen combinaties (strip/verhaal/statement + reageren) mogen vaker
-- 2026-12-14 · caption `lang` scoort hoger dan `middel` (20,5 vs 12,5; 9 vs 28 posts) · voorlopig
-- 2026-12-14 · beste uur is 19u (23,2 over 8 posts) tegenover 12u (18,0 over 12), 8u (10,8 over 4) en 20u (7,7 over 12, vooral reels) · voorlopig, bevestigd, in de zin van POSTTIJDEN
+- 2026-12-21 · format `strip` scoort het hoogst van de formats met ≥3 posts (26,2 vs merkgemiddelde 12,7; 7 posts), carousel-strip 16,2 (4), productfoto zakt naar 15,4 (7; 16-12: 0) · voorlopig: bereik meestal <20 per beeld, één like = 5–15 punten
+- 2026-12-21 · hook `verhaal` (20,3; 11 posts) en `statement` (16,4; 16 posts) scoren boven het merkgemiddelde (12,7) · voorlopig, `statement` verzwakt (15-12 en 16-12: 0)
+- 2026-12-21 · cta `reageren` doet het beter dan `link`, geen cta en `delen` (15,3 vs 7,4 / 7,1 / 5,9; 28/5/7/6 posts) · voorlopig; `delen` bracht over 6 posts 0 keer delen op
+- 2026-12-21 · hooks `vraag` (0,0; 3 posts), `grap` (0,0; 4 posts) en `cijfer` (4,4; 3 posts) scoren het laagst, pijler `merk` ook laag (7,6; 7 posts) · voorlopig: minder vaak, of anders brengen
+- 2026-12-21 · reels halen het meeste bereik (gem. 64) maar de laagste score (2,5; 15 posts) tegenover beelden (19,3; 21 posts) en carrousels (18,0; 7 posts) · voorlopig: reels voor bereik, beelden en carrousels voor interactie
+- 2026-12-21 · `exploit`-posts scoren 1,6× hoger dan `explore` (18,2 vs 11,6; 14 vs 27 posts), `test` het laagst (5,6; 7 posts) · voorlopig, verzwakt: beide exploit-posts van deze week kregen 0 likes
+- 2026-12-21 · caption `lang` scoort hoger dan `middel` (18,4 vs 11,3; 10 vs 30 posts) · voorlopig
+- 2026-12-21 · beste uur is 19u (20,6 over 9 posts) tegenover 12u (16,5 over 12), 8u (10,8 over 4) en 20u (6,6 over 13, vooral reels) · voorlopig, in de zin van POSTTIJDEN
 
 _Stand 30-11: 40 posts in 90 d (39 met score), gemiddelde 15,3._
 
 _Stand 07-12: 43 posts in 90 d (42 met score), gemiddelde 14,2. Zwakke week: 3 geposte items, carousel-strip 01-12 12:26 (0, bereik 9), liefdesbrief (test) 03-12 21:11 (score_48h 0, bereik 5; 1 like na 48u), reel-pov 06-12 20:25 (score 0,8, bereik 125, nog geen 48u-meting) = hoogste bereik. Volgers 11 (stabiel). Site: 0 Instagram-bezoekers deze week, 90 d: 10, 0 aanvragen, 0 bestellingen: te weinig voor een site-les._
 
 _Stand 14-12: 46 posts in 90 d (44 met score), gemiddelde 13,8. Deze week 3 geposte items: carousel-strip 08-12 12:20 (score_48h 8,3, bereik 13, 1 like) = beste, geboortekaartje (test) 10-12 19:10 (0, bereik 10), reel-tekst 13-12 20:15 (1 like, nog geen bereik/score gemeten). Volgers 13 (+2). Site: 1 Instagram-bezoeker deze week (09-12, zonder campagne, waarschijnlijk de carousel-strip van 08-12), 90 d: 11, 0 aanvragen, 0 bestellingen: te weinig voor een site-les._
+
+_Stand 21-12: 49 posts in 90 d (48 met score), gemiddelde 12,7 (3e week op rij lager: 14,2 → 13,8 → 12,7). Deze week 3 geposte items, allemaal 0 likes: carousel-probleem 15-12 12:16 (bereik 8), productfoto 16-12 19:20 (bereik 8), reel-strip 20-12 20:05 (bereik 73, nog geen 48u-meting). Reel-tekst van 13-12 haalde na 48u 1,2 bij bereik 86. Volgers 13 (stabiel). Site: 0 Instagram-bezoekers deze week, 90 d: 11, 0 aanvragen, 0 bestellingen: te weinig voor een site-les._
 
 ## Vervallen
 
