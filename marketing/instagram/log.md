@@ -261,6 +261,6 @@ Sinds 22-12 gelden voor reels `nomadix-socials/shared/REELWIEL.md` (afwisseling,
 | Dag + uur | Reel | Vorm (wiel) | Kleur · muziek · hook · tempo · einde | Bron |
 | --- | --- | --- | --- | --- |
 | di 29-12 19:20 (beste uur: 19u) | "Wie deed hier het meeste moeite?" Hij vliegt even, zij een hele dag op de trein | 1 levende strip | geel · ukelelepop met treinritme, 128 BPM · vraag · bouwt op · stuur naar | strip 2 p. 3–5, tekstvakken vertaald |
-| di 05-01 19:10 (beste uur: 19u) | "Elk koppel op citytrip." Nog één foto, en dan de struik | 1 levende strip | roze · musettewals, 90 BPM in 3/4 · herkenning · klik op de maat · knipoog | strip 2 p. 10, tekstvakken vertaald |
+| di 26-01 19:10 (beste uur: 19u) | "Elk koppel op citytrip." Nog één foto, en dan de struik | 1 levende strip | roze · musettewals, 90 BPM in 3/4 · herkenning · klik op de maat · knipoog | strip 2 p. 10, tekstvakken vertaald |
 
-Volgende Loveke-reels: geen strip tot 19-01 (REELWIEL §3, regel 4).
+Tussen 29-12 en 26-01 geen strip-reel: kies een andere vorm (REELWIEL §3).
