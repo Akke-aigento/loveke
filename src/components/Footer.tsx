@@ -79,6 +79,7 @@ export default function Footer() {
             <div className="flex flex-col gap-2 text-sm opacity-70 font-body">
               <Link to="/maatgids" className="hover:text-primary transition-colors">{t('footer.sizeGuide')}</Link>
               <Link to="/contact" className="hover:text-primary transition-colors">{t('footer.contact')}</Link>
+              <a href="https://www.trustpilot.com/evaluate/loveke.be" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">{t('footer.trustpilot')}</a>
             </div>
           </div>
 

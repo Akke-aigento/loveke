@@ -1,5 +1,9 @@
 # Role audit
 
+## LV-REVIEW-1 — Trustpilot-link in de footer (22-12-2026)
+
+Profiel loveke.be is actief. Link onder Help in de footer (nl/en/fr), geen script of widget. De reviewvraag na aankoop loopt via SellQo (REVIEW-2). tsc en build groen.
+
 ## LOVEKE-FORTWO-1 — "Loveke for Two" als automatische korting tonen (13-10-2026)
 
 Hoort bij PROMO-ENGINE-1 in SellQo: de staffelkorting "Loveke for Two" wordt sinds die batch ook echt aangerekend bij het afrekenen, niet alleen getoond in het mandje.
