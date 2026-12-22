@@ -253,3 +253,14 @@ Geen links met UTM (enkel "loveke.be" als tekst). Geen songvoorstellen (optionee
 Nog niet gebruikt: tanktop (voorjaar), maatgids (wacht op echte foto's), kids-hoodie. Alle verhaalmomenten (strip 1 en 2) zijn de voorbije 5 weken verteld: vanaf januari is nieuw materiaal nodig.
 
 SellQo (20-12): 4 rijen ingevoegd (post 1dcd6c9c, story a1e67d02 `manual`/`sticker`, carrousel 7073c71a, reel 58bb2f43 met Late Bus), de rest op `pending_approval`; recepten via raw-URL van commit 958a860 opgehaald (pg_net). Urencontrole: geen dubbels. Melding `social_posts_ready` verstuurd. Eindscores na fixes: post 10, story 10, carrousel 11, reel 11.
+
+## Op aanvraag: reels REELS-3 (gemaakt 22-12-2026)
+
+Sinds 22-12 gelden voor reels `nomadix-socials/shared/REELWIEL.md` (afwisseling, 2 per week) en `shared/animatie/` (eigen muziek).
+
+| Dag + uur | Reel | Vorm (wiel) | Kleur · muziek · hook · tempo · einde | Bron |
+| --- | --- | --- | --- | --- |
+| di 29-12 19:20 (beste uur: 19u) | "Wie deed hier het meeste moeite?" Hij vliegt even, zij een hele dag op de trein | 1 levende strip | geel · ukelelepop met treinritme, 128 BPM · vraag · bouwt op · stuur naar | strip 2 p. 3–5, tekstvakken vertaald |
+| di 05-01 19:10 (beste uur: 19u) | "Elk koppel op citytrip." Nog één foto, en dan de struik | 1 levende strip | roze · musettewals, 90 BPM in 3/4 · herkenning · klik op de maat · knipoog | strip 2 p. 10, tekstvakken vertaald |
+
+Volgende Loveke-reels: geen strip tot 19-01 (REELWIEL §3, regel 4).

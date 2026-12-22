@@ -1,0 +1,3 @@
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,d)=>cl((t-a)/d),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,3),back=x=>x<=0?0:x>=1?1:1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2),mix=(a,b,k)=>a+(b-a)*k,bump=(t,a,d)=>Math.sin(p(t,a,d)*Math.PI),$=i=>document.getElementById(i);
+const vis=(id,on)=>{$(id).style.visibility=on?'visible':'hidden'};
+const pop=(id,t,s,e=99,o={})=>{const k=back(p(t,s,o.d||.28)),q=p(t,e-.12,.12),el=$(id);el.style.visibility=t>=s&&t<e?'visible':'hidden';el.style.opacity=Math.min(1,k*2.5)*(1-q);el.style.transform=`translate(${(o.x||0)*(1-k)}px,${(o.y??60)*(1-k)}px) rotate(${o.r||0}deg) scale(${(o.s??.7)+(1-(o.s??.7))*k})`};

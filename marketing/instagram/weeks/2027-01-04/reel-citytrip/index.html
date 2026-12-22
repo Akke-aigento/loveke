@@ -1,0 +1,29 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="nx-reel" content="1080x1920" data-duration="14" data-fps="30"><link rel="stylesheet" href="../../../brand.css"><style>
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#FF85A1;font-family:'Lilita One'}
+#dots{position:absolute;inset:-60px;background-image:radial-gradient(circle,rgba(255,255,255,.34) 7px,transparent 7.5px);background-size:44px 44px}
+.f{position:absolute;overflow:hidden;border:9px solid #1A1A1A;border-radius:10px;background:#fff;box-shadow:14px 16px 0 rgba(26,26,26,.9);visibility:hidden}.f img{position:absolute}
+.t{position:absolute;left:40px;right:40px;text-align:center;color:#fff;font-size:128px;line-height:1.02;-webkit-text-stroke:22px #1A1A1A;paint-order:stroke fill;visibility:hidden}.t b{font-weight:400;color:#FFD43D}
+.pol{position:absolute;background:#fff;border:7px solid #1A1A1A;padding:16px 16px 60px;visibility:hidden;box-shadow:8px 10px 0 rgba(26,26,26,.8)}.pol div{width:230px;height:230px;overflow:hidden;position:relative}.pol img{position:absolute}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}#end{position:absolute;inset:0;background:#FFF8F0;visibility:hidden}
+</style></head><body><div id="dots"></div>
+<div class="t" id="t1" style="top:236px">Elk koppel<br><b>op citytrip:</b></div>
+<div class="f" id="a" style="left:66px;top:540px;width:930px;height:940px"><img src="foto.jpg" id="ai"></div>
+<div class="t" id="t2" style="top:300px;font-size:150px">Eén foto.</div><div class="t" id="t2b" style="top:300px;font-size:150px"><b>Nog één.</b></div><div class="t" id="t2c" style="top:300px;font-size:150px">Nog. Eén.</div>
+<div class="pol" id="p1" style="left:60px;top:1240px"><div><img src="foto.jpg" style="width:560px;left:-66px;top:0"></div></div><div class="pol" id="p2" style="left:390px;top:1290px"><div><img src="foto.jpg" style="width:640px;left:-92px;top:-6px"></div></div><div class="pol" id="p3" style="left:710px;top:1230px"><div><img src="foto.jpg" style="width:500px;left:-44px;top:0"></div></div>
+<div class="f" id="b" style="left:180px;top:520px;width:700px;height:1010px"><img src="sel1.jpg" id="bi"></div><div class="t" id="t3" style="top:280px;font-size:150px">De <b>selfie.</b></div>
+<div class="f" id="c" style="left:36px;top:560px;width:990px;height:940px"><img src="sel2.jpg" id="ci"></div><div class="t" id="t4" style="top:240px;font-size:104px">Dezelfde selfie.<br><b>"Voor de zekerheid."</b></div>
+<svg id="bl" viewBox="0 0 1080 1920" style="position:absolute;inset:0"></svg><div class="f" id="d" style="left:36px;top:600px;width:990px;height:780px"><img src="struik.jpg" id="di"></div><div class="t" id="t5" style="top:236px">En dan is er<br><b>altijd eentje...</b></div>
+<div id="fl"></div><div id="end"><img src="../../../../../public/logo.png" id="lo" style="position:absolute;left:290px;top:330px;width:500px;border-radius:60px"><div class="t" id="t7" style="top:920px;font-size:112px;color:#1A1A1A;-webkit-text-stroke:0">Stuur dit naar wie<br><b style="color:#E3404B">in de struik hangt.</b></div><div class="t" id="t8" style="top:1230px;font-size:54px;color:#1A1A1A;-webkit-text-stroke:0;opacity:.7">loveke.be</div></div>
+<script src="../../../anim.js"></script><script>
+const im=(id,w,x,y)=>{const e=$(id);e.style.width=w+'px';e.style.left=x+'px';e.style.top=y+'px'};
+const bloem=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-26" rx="15" ry="24" fill="#fff" stroke="#1A1A1A" stroke-width="5" transform="rotate(${a})"/>`).join('')}<circle r="11" fill="#FFD43D" stroke="#1A1A1A" stroke-width="5"/></g>`;
+function setT(t){const bt=1+.012*Math.exp(-((t%.5)/.5)*6);$('dots').style.transform=`translate(${-(t*30)%44}px,${-(t*30)%44}px)`;
+ pop('t1',t,-1,2);pop('a',t,-1,4,{r:-1.2});im('ai',930*bt+(t>2?170*io(p(t,2,.4)):0),-8-(t>2?20:0)*io(p(t,2,.4)),-10);
+ pop('t2',t,2.05,2.66);pop('t2b',t,2.68,3.3);pop('t2c',t,3.32,4);[['p1',2.05,-9],['p2',2.7,4],['p3',3.35,10]].forEach(([i,s,r])=>pop(i,t,s,4,{s:1.7,y:-60,r,d:.2}));
+ pop('b',t,4,6,{x:900,y:0,s:1,r:2});im('bi',740*bt,-20,-30);pop('t3',t,4.1,6);
+ pop('c',t,6,8,{s:1.3,y:0,r:-1.5});im('ci',1010+20*(t-6),-8-8*(t-6),-8);pop('t4',t,6.1,8);
+ const z=io(p(t,10,.5));pop('d',t,8,12,{y:900,s:1,r:1});im('di',mix(1010+18*(t-8),1750,z),mix(-8,-740,z),mix(-6,-60,z)+Math.sin(t*9)*3);pop('t5',t,8.1,12);
+ $('bl').innerHTML=t>10&&t<12?[...Array(12)].map((_,i)=>{const k=(t-10)*.7+i*.083;return bloem(90+i*83+Math.sin(t*2+i)*30,520+((k*1150+i*137)%1150),.8+.3*(i%3),t*60+i*40)}).join(''):'';
+ let fl=0;[2.0,2.66,3.3,4.5,6.5].forEach(s=>{if(t>=s)fl=Math.max(fl,1-p(t,s,.22))});$('fl').style.opacity=fl*.85;
+ const e=io(p(t,12,.3));$('end').style.visibility=e>0?'visible':'hidden';$('end').style.clipPath=`circle(${e*1500}px at 540px 900px)`;pop('lo',t,12.1);pop('t7',t,12.25);pop('t8',t,12.5);
+}setT(0)</script></body></html>

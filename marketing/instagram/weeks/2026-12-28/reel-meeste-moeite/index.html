@@ -1,0 +1,43 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="nx-reel" content="1080x1920" data-duration="16.875" data-fps="30"><link rel="stylesheet" href="../../../brand.css"><style>
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#FFD43D;font-family:'Lilita One'}
+#dots{position:absolute;inset:-60px;background-image:radial-gradient(circle,rgba(255,112,51,.42) 7px,transparent 7.5px);background-size:44px 44px}
+.f{position:absolute;overflow:hidden;border:9px solid #1A1A1A;border-radius:10px;background:#fff;box-shadow:14px 16px 0 rgba(26,26,26,.9);visibility:hidden}
+.f img{position:absolute;transform-origin:0 0}
+.t{position:absolute;left:40px;right:40px;text-align:center;color:#fff;font-size:118px;line-height:1.02;-webkit-text-stroke:22px #1A1A1A;paint-order:stroke fill;visibility:hidden;letter-spacing:.5px}
+.t b{font-weight:400;color:#FFD43D}
+.k{position:absolute;background:#fff;color:#1A1A1A;border:8px solid #1A1A1A;border-radius:18px;padding:12px 34px 16px;font-size:66px;visibility:hidden;white-space:nowrap}
+.st{position:absolute;color:#E3404B;border:12px solid #E3404B;border-radius:22px;padding:4px 34px 10px;font-size:110px;background:rgba(255,255,255,.88);visibility:hidden}
+svg{position:absolute;inset:0;overflow:visible}
+#end{position:absolute;inset:0;background:#FFF8F0;visibility:hidden}
+</style></head><body><div id="dots"></div>
+<div class="f" id="a1" style="left:36px;top:572px;width:990px;height:316px"><img src="him.jpg" id="a1i"></div>
+<div class="f" id="a2" style="left:36px;top:940px;width:990px;height:500px"><img src="her.jpg" id="a2i"></div>
+<div class="k" id="ka" style="left:70px;top:528px;background:#8ED1FF">Hij</div><div class="k" id="kb" style="right:70px;top:908px;background:#FF85A1">Zij</div>
+<div class="t" id="t1" style="top:236px">Wie deed hier<br><b>het meeste moeite?</b></div>
+<div class="f" id="b" style="left:36px;top:600px;width:990px;height:710px"><img src="him.jpg" id="bi"></div><svg id="pl"></svg>
+<div class="k" id="kc" style="left:70px;top:562px;background:#8ED1FF">Hij</div><div class="t" id="t2" style="top:300px;font-size:150px">Even <b>vliegen.</b></div><div class="st" id="s2" style="left:340px;top:1060px">GELAND</div>
+<div class="f" id="c" style="left:36px;top:560px;width:990px;height:600px"><img src="her.jpg" id="ci"><svg id="spd" viewBox="0 0 990 600"></svg></div><div class="k" id="kd" style="right:70px;top:524px;background:#FF85A1">Zij</div>
+<div class="t" id="t3" style="top:240px;font-size:128px">Een hele dag<br><b>op de trein.</b></div>
+<div class="f" id="w1" style="left:36px;top:1200px;width:310px;height:230px"><img src="w1.jpg" style="height:230px"></div><div class="f" id="w2" style="left:376px;top:1200px;width:310px;height:230px"><img src="w2.jpg" style="height:230px"></div><div class="f" id="w3" style="left:716px;top:1200px;width:310px;height:230px"><img src="w3.jpg" style="height:230px"></div>
+<div class="k" id="m1" style="left:66px;top:1396px;font-size:50px">Ochtend</div><div class="k" id="m2" style="left:416px;top:1396px;font-size:50px">Middag</div><div class="k" id="m3" style="left:764px;top:1396px;font-size:50px">Avond</div>
+<div class="f" id="d" style="left:36px;top:640px;width:990px;height:640px"><img src="tired.jpg" id="di"></div><div class="t" id="t4" style="top:300px;font-size:140px">En nog altijd<br><b>onderweg.</b></div>
+<div class="f" id="e1" style="left:30px;top:500px;width:478px;height:1100px"><img src="roses.jpg" id="e1i"></div><div class="f" id="e2" style="left:544px;top:500px;width:478px;height:1100px"><img src="toes.jpg" id="e2i"></div>
+<div class="t" id="t5" style="top:236px;font-size:112px">Hij had wel rozen.<br><b>En croissants.</b></div>
+<svg id="hs"></svg><div class="f" id="g" style="left:36px;top:560px;width:990px;height:800px"><img src="hug.jpg" id="gi"></div><div class="t" id="t6" style="top:226px;font-size:146px">Oké.<br><b>Gelijkspel.</b></div>
+<div id="end"><img src="../../../../../public/logo.png" id="lo" style="position:absolute;left:290px;top:330px;width:500px;border-radius:60px"><div class="t" id="t7" style="top:920px;font-size:106px;color:#1A1A1A;-webkit-text-stroke:0">Stuur dit naar wie<br><b style="color:#FF7033">altijd het verst komt.</b></div><div class="t" id="t8" style="top:1220px;font-size:54px;color:#1A1A1A;-webkit-text-stroke:0;opacity:.7">loveke.be</div></div>
+<script src="../../../anim.js"></script><script>
+const B=4*60/128,im=(id,w,x,y)=>{const e=$(id);e.style.width=w+'px';e.style.left=x+'px';e.style.top=y+'px'};
+const heart=(x,y,s,r)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 56C-90-6-62-70-28-70c18 0 28 16 28 22 0-6 10-22 28-22 34 0 62 64-28 126z" fill="#E3404B" stroke="#1A1A1A" stroke-width="9"/>`;
+function setT(t){const beat=(t%(B/4))/(B/4),bt=1+.012*Math.exp(-beat*6);$('dots').style.transform=`translate(${-(t*30)%44}px,${-(t*30)%44}px)`;
+ pop('a1',t,-1,B,{r:-1.2});pop('a2',t,-1,B,{r:1});pop('t1',t,-1,B);im('a1i',1000*bt,-4,0);im('a2i',1010*bt,-8,0);
+ let o=B;pop('b',t,o,2*B,{x:-900,y:0,s:1,r:-1.5});im('bi',2260,-600-(t-o)*70,-6+Math.sin(t*5)*5);pop('kc',t,o+.15,2*B,{r:-5});pop('t2',t,o+.12,2*B);pop('s2',t,o+B*.62,2*B,{s:2.4,y:0,r:-10,d:.16});
+ {const k=p(t,o+.1,B*.55),x=-120+1320*io(k),y=1420-Math.sin(k*Math.PI)*60;$('pl').innerHTML=t>o&&t<2*B?`<path d="M-120 1420Q540 1290 ${Math.min(x,1200)} ${y}" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-dasharray="4 26" stroke-linecap="round"/><g transform="translate(${x} ${y}) rotate(${mix(-14,14,k)}) scale(1.5)"><path d="M-70 0q0-18 30-18h70q46 4 60 18-14 14-60 18h-70q-30 0-30-18z" fill="#fff" stroke="#1A1A1A" stroke-width="7"/><path d="M10-10l-34-54h22l50 50zM10 12l-30 46h20l46-44zM-52-14l-22-32h20l24 28z" fill="#FF7033" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round"/></g>`:''}
+ o=2*B;const e=4*B;pop('c',t,o,e,{x:900,y:0,s:1,r:1});im('ci',1560,-110-(t-o)*70,-112+Math.abs(Math.sin(t*14))*7);pop('kd',t,o+.15,e,{r:5});pop('t3',t,o+.12,e);
+ $('spd').innerHTML=[...Array(9)].map((_,i)=>{const x=1100-((t*1500+i*260)%1700);return `<path d="M${x} ${60+i*31}h${120+i%3*60}" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>`}).join('');
+ [1,2,3].forEach(i=>{const s=o+B*.75+(i-1)*B*.25*1.33;pop('w'+i,t,s,e,{s:1.5,y:0,r:[-2,1,-1][i-1],d:.18});pop('m'+i,t,s+.08,e,{r:-3})});
+ o=4*B;pop('d',t,o,5*B,{s:1.25,y:0,r:-1});im('di',2120+(t-o)*70,-190-(t-o)*30,-20);pop('t4',t,o+.1,5*B);
+ o=5*B;const f=6.25*B;pop('e1',t,o,f,{y:700,s:1,r:-1.2});im('e1i',484+18*(t-o),-8*(t-o),-66-14*(t-o));pop('e2',t,o+B*.25,f,{y:-700,s:1,r:1.2});im('e2i',500,-12,-14-Math.abs(Math.sin((t-o)*2*Math.PI/(B/2)))*26);pop('t5',t,o+.1,f);
+ o=f;const h=7.75*B;pop('g',t,o,h,{s:.4,y:0,r:-1.2});im('gi',1040*bt+20*(t-o),-34-10*(t-o),-16);pop('t6',t,o+B*.25,h);
+ $('hs').innerHTML=t>o&&t<h?[...Array(14)].map((_,i)=>{const a=i*2.4,k=out(p(t,o+.12+i*.02,1.4)),d=430+(i%4)*90;return heart(540+Math.cos(a)*d*k*1.05,960+Math.sin(a)*d*k*1.25-120*k,(.5+.2*(i%3))*Math.min(1,k*3)*(1-p(t,h-.4,.3)),Math.sin(t*4+i)*14)}).join(''):'';
+ const z=io(p(t,h,.3));$('end').style.visibility=z>0?'visible':'hidden';$('end').style.clipPath=`circle(${z*1500}px at 540px 900px)`;pop('lo',t,h+.15);pop('t7',t,h+.35);pop('t8',t,h+.6);
+}setT(0)</script></body></html>
