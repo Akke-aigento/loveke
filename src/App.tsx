@@ -71,6 +71,32 @@ function PageLoader() {
   );
 }
 
+/** Los van de router: src/seo/render.tsx gebruikt dezelfde pagina's voor de statische tekst. */
+export const AppShell = () => (
+  <>
+    <Navbar />
+    <CartDrawer />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/shop/:slug" element={<ProductDetail />} />
+        <Route path="/ons-verhaal" element={<Story />} />
+        <Route path="/de-strip" element={<Comic />} />
+        <Route path="/maatgids" element={<SizeGuide />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/cadeaubon" element={<Navigate to="/shop/loveke-cadeaukaart" replace />} />
+        <Route path="/checkout/qr-betaling" element={<QRPayment />} />
+        <Route path="/bedankt" element={<Bedankt />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/juridisch/:slug" element={<LegalPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+    <Footer />
+  </>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <LanguageProvider>
@@ -82,26 +108,7 @@ const App = () => (
           <BrowserRouter>
             <ScrollToTop />
             <RouteMeta />
-            <Navbar />
-            <CartDrawer />
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/shop" element={<Shop />} />
-                <Route path="/shop/:slug" element={<ProductDetail />} />
-                <Route path="/ons-verhaal" element={<Story />} />
-                <Route path="/de-strip" element={<Comic />} />
-                <Route path="/maatgids" element={<SizeGuide />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/cadeaubon" element={<Navigate to="/shop/loveke-cadeaukaart" replace />} />
-                <Route path="/checkout/qr-betaling" element={<QRPayment />} />
-                <Route path="/bedankt" element={<Bedankt />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/juridisch/:slug" element={<LegalPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-            <Footer />
+            <AppShell />
           </BrowserRouter>
         </TooltipProvider>
       </SellQoCartProvider>

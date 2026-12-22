@@ -1,3 +1,4 @@
+import SizedImage from '@/components/SizedImage';
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -56,7 +57,7 @@ const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(({ product, ind
           {/* Image */}
           <div className="aspect-square bg-muted relative flex items-center justify-center overflow-hidden">
             {product.images?.[0]?.url ? (
-              <img src={product.images[0].url} alt={product.images[0].alt || product.title} className="w-full h-full object-cover" />
+              <SizedImage fetchWidth={700} loading="lazy" src={product.images[0].url} alt={product.images[0].alt || product.title} className="w-full h-full object-cover" />
             ) : (
               <div className="flex flex-col items-center justify-center gap-2">
                 <span className="text-6xl">🧡</span>

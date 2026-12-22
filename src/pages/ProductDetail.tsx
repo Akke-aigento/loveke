@@ -1,3 +1,4 @@
+import SizedImage from '@/components/SizedImage';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -143,9 +144,11 @@ export default function ProductDetail() {
               className="aspect-square bg-card border-3 border-foreground rounded-2xl shadow-card flex items-center justify-center overflow-hidden"
             >
               {mainImage ? (
-                <img
+                <SizedImage
                   key={mainImage}
                   src={mainImage}
+                  fetchWidth={1200}
+                  fetchPriority="high"
                   alt={activeImage?.alt || product.title}
                   className="w-full h-full object-cover"
                 />
@@ -168,7 +171,7 @@ export default function ProductDetail() {
                         : 'border-2 border-border hover:border-foreground opacity-80 hover:opacity-100'
                     }`}
                   >
-                    <img src={img.url} alt={img.alt || product.title} className="w-full h-full object-cover" loading="lazy" />
+                    <SizedImage fetchWidth={200} src={img.url} alt={img.alt || product.title} className="w-full h-full object-cover" loading="lazy" />
                   </button>
                 ))}
               </div>

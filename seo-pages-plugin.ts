@@ -1,8 +1,8 @@
 // Vite-plugin (alleen bij `vite build`): schrijft per route uit src/seo/pages.ts een eigen
 // HTML-bestand (dist/prijzen.html + dist/prijzen/index.html, …) met een unieke titel,
-// beschrijving, canonical en og-tags, plus dist/sitemap.xml. De body blijft de SPA, dus de site
-// werkt exact zoals voorheen; alleen de <head> die Google en deelplatformen zonder JavaScript
-// lezen, is per pagina juist.
+// beschrijving, canonical en og-tags, plus dist/sitemap.xml. In #root komt de volledige
+// paginatekst (de echte React-pagina, bij de build gerenderd via src/seo/render.tsx) voor
+// crawlers zonder JavaScript; React vervangt die bij het laden.
 //
 // Productpagina's (/shop/<slug>) komen bij de build uit de sellqo-proxy en krijgen elk een eigen
 // bestand. Daardoor valt enkel nog wat niet geïndexeerd hoeft (checkout, bedankt, juridisch,
@@ -11,8 +11,9 @@
 // Lukt het ophalen niet, dan bouwt hij verder zonder productpagina's én zonder homepage-canonical.
 import fs from "node:fs";
 import path from "node:path";
-import type { Plugin } from "vite";
+import { createServer, type Plugin } from "vite";
 import { fetchSeoBundle, withOverride, type SeoOverrides } from "./src/seo/insights";
+import { toStaticHtml } from "./src/seo/static-html";
 import { PAGES, SITE_URL, type PageMeta } from "./src/seo/pages";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -32,13 +33,13 @@ const ORGANIZATION_LD = {
   "@type": "Organization",
   name: "Loveke",
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/favicon.png`,
+  logo: `${SITE_URL}/logo.png`,
   email: "info@loveke.be",
   sameAs: ["https://www.instagram.com/loveke.shop/"],
   parentOrganization: { "@type": "Organization", name: "Nomadix BV", vatID: "BE1017500207" },
 };
 
-export function applyHead(html: string, page: PageMeta, withCanonical: boolean, image?: string): string {
+export function applyHead(html: string, page: PageMeta, withCanonical: boolean, image?: string, body?: string): string {
   const url = page.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${page.path}`;
   let out = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(page.title)}</title>`);
   out = setMeta(out, "name", "description", page.description);
@@ -57,6 +58,59 @@ export function applyHead(html: string, page: PageMeta, withCanonical: boolean, 
     out = out.replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, "");
   }
   if (page.noindex) out = setMeta(out, "name", "robots", "noindex, follow");
+  if (body)
+    out = out.replace(
+      /<div id="root"><\/div>/,
+      () =>
+        `<div id="root"><div data-seo-static style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${body}</div></div>`,
+    );
+  return out;
+}
+
+/** Rendert elke pagina één keer. Lukt een pagina niet, dan krijgt ze enkel titel + beschrijving. */
+async function renderAll(root: string, paths: string[], productSlugs: string[], define: Record<string, string>): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  // De pagina's lezen localStorage voor de taal; in Node bestaat dat niet (leeg = Nederlands).
+  const g = globalThis as { localStorage?: unknown };
+  const before = Object.getOwnPropertyDescriptor(g, "localStorage");
+  Object.defineProperty(g, "localStorage", {
+    configurable: true,
+    value: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  });
+  const server = await createServer({
+    root,
+    mode: "production",
+    configFile: false,
+    define,
+    plugins: [],
+    esbuild: { jsx: "automatic" },
+    resolve: { alias: { "@": path.join(root, "src") } },
+    server: { middlewareMode: true, hmr: false, ws: false },
+    optimizeDeps: { noDiscovery: true, include: [] },
+    appType: "custom",
+    logLevel: "error",
+  });
+  try {
+    const { loadData, renderRoute } = (await server.ssrLoadModule("/src/seo/render.tsx")) as {
+      loadData: (slugs: string[]) => Promise<void>;
+      renderRoute: (p: string) => Promise<string>;
+    };
+    await loadData(productSlugs);
+    for (const p of paths) {
+      try {
+        out.set(p, toStaticHtml(await renderRoute(p)));
+      } catch (e) {
+        console.warn(`[seo-pages] ${p} niet gerenderd: ${e instanceof Error ? e.message : e}`);
+      }
+    }
+  } catch (e) {
+    console.warn(`[seo-pages] statische tekst overgeslagen: ${e instanceof Error ? e.message : e}`);
+  } finally {
+    await server.close();
+    if (before) Object.defineProperty(g, "localStorage", before);
+    else delete g.localStorage;
+  }
+  console.log(`[seo-pages] volledige tekst op ${out.size} van ${paths.length} pagina's`);
   return out;
 }
 
@@ -185,6 +239,7 @@ async function productPages(supabaseUrl: string | undefined): Promise<ProductPag
 
 export function seoPages(): Plugin {
   let outDir = "dist";
+  let root = process.cwd();
   let overrides: SeoOverrides = {};
   let jsonld: Record<string, unknown> | null = null;
   let supabaseUrl: string | undefined;
@@ -200,6 +255,7 @@ export function seoPages(): Plugin {
       return { define: { __SEO_OVERRIDES__: JSON.stringify(overrides) } };
     },
     configResolved(config) {
+      root = config.root;
       outDir = path.resolve(config.root, config.build.outDir);
       supabaseUrl = config.env["VITE_SUPABASE_URL"] ?? process.env["VITE_SUPABASE_URL"];
     },
@@ -210,11 +266,17 @@ export function seoPages(): Plugin {
       const products = await productPages(supabaseUrl);
       console.log(`[seo-pages] ${products ? products.length : 0} producten uit SellQo${products ? "" : " (niet opgehaald)"}`);
       const pages: ProductPage[] = [...PAGES, ...(products ?? [])].map((p) => withOverride(p, overrides));
+      const bodies = await renderAll(
+        root,
+        pages.map((p) => p.path),
+        (products ?? []).map((p) => p.path.slice("/shop/".length)),
+        { __SEO_OVERRIDES__: JSON.stringify(overrides) },
+      );
       for (const page of pages) {
         if (page.path === "/") {
           // Homepage-canonical enkel als de productpagina's eigen bestanden kregen (zie boven).
           // Bedrijfsgegevens uit Insights (JSON-LD) enkel op de homepage.
-          let home = applyHead(base, page, products !== null);
+          let home = applyHead(base, page, products !== null, undefined, bodies.get("/"));
           home = jsonld
             ? home.replace(
                 "</head>",
@@ -227,7 +289,7 @@ export function seoPages(): Plugin {
         // Twee vormen: prijzen.html én prijzen/index.html. De hosting serveert /prijzen.html
         // letterlijk maar valt voor /prijzen terug op index.html; een map-index is de vorm die
         // statische hosts voor nette URL's opzoeken.
-        let html = applyHead(base, page, true, page.image);
+        let html = applyHead(base, page, true, page.image, bodies.get(page.path));
         if (page.path.startsWith("/shop/")) {
           html = html.replace(/<meta property="og:type" content="website" \/>/, '<meta property="og:type" content="product" />');
           for (const block of page.ld ?? []) html = html.replace("</head>", ldScript(block));

@@ -1,3 +1,4 @@
+import SizedImage from '@/components/SizedImage';
 import { useState } from 'react';
 import { useCheckout } from '@/contexts/CheckoutContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -66,7 +67,7 @@ export default function OrderSummary() {
             <div key={item.id} className="flex gap-3">
               <div className="w-12 h-12 rounded-md bg-muted flex items-center justify-center text-lg flex-shrink-0 overflow-hidden relative">
                 {item.image ? (
-                  <img src={item.image} alt={item.title ?? item.name ?? 'Product'} className="w-full h-full object-cover" />
+                  <SizedImage fetchWidth={200} src={item.image} alt={item.title ?? item.name ?? 'Product'} className="w-full h-full object-cover" />
                 ) : '🧡'}
                 <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {item.quantity}

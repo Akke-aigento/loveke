@@ -1,3 +1,4 @@
+import SizedImage from '@/components/SizedImage';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, Minus, Plus, ShoppingBag, Tag } from 'lucide-react';
@@ -103,7 +104,7 @@ export default function CartDrawer() {
                     <div key={item.id} className={`flex gap-3 p-3 rounded-lg bg-card border border-border transition-opacity ${isPending ? 'opacity-50 pointer-events-none' : ''}`}>
                       <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
                         {item.image ? (
-                          <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                          <SizedImage fetchWidth={200} src={item.image} alt={item.title} className="w-full h-full object-cover" />
                         ) : (
                           '🧡'
                         )}

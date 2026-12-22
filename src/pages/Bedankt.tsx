@@ -1,3 +1,4 @@
+import SizedImage from '@/components/SizedImage';
 import { useEffect, useState, useCallback } from 'react';
 import { useSearchParams, useLocation, Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -353,7 +354,7 @@ export default function Bedankt() {
                 <div key={item.id} className="flex gap-3 p-3 rounded-lg bg-background border border-border">
                   <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
                     {item.image ? (
-                      <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                      <SizedImage fetchWidth={200} src={item.image} alt={item.title} className="w-full h-full object-cover" />
                     ) : '🧡'}
                   </div>
                   <div className="flex-1 min-w-0">

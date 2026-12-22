@@ -1,3 +1,4 @@
+import SizedImage from '@/components/SizedImage';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -112,7 +113,7 @@ export default function GiftCardDetail({ product }: GiftCardDetailProps) {
             className="min-w-0 aspect-square bg-card border-3 border-foreground rounded-2xl shadow-card flex items-center justify-center overflow-hidden"
           >
             {mainImage ? (
-              <img src={mainImage} alt={product.title} className="w-full h-full object-cover" />
+              <SizedImage fetchWidth={1200} src={mainImage} alt={product.title} className="w-full h-full object-cover" />
             ) : (
               <div className="flex flex-col items-center gap-3">
                 <span className="text-8xl">🎁</span>
