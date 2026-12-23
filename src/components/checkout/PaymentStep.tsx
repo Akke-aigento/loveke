@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useCheckout } from '@/contexts/CheckoutContext';
 import { ArrowLeft, CreditCard, Building2, QrCode } from 'lucide-react';
+import DeliveryNotice from '@/components/DeliveryNotice';
 
 const iconMap: Record<string, React.ReactNode> = {
   bank_transfer: <QrCode size={20} />,
@@ -15,7 +16,7 @@ const SORT_ORDER: Record<string, number> = {
 };
 
 export default function PaymentStep() {
-  const { availablePaymentMethods, completeCheckout, isLoading, selectedPaymentMethod, goBack, amountDue } = useCheckout();
+  const { items, availablePaymentMethods, completeCheckout, isLoading, selectedPaymentMethod, goBack, amountDue } = useCheckout();
   const [selected, setSelected] = useState(selectedPaymentMethod || '');
   const [isMobile, setIsMobile] = useState(false);
 
@@ -97,6 +98,8 @@ export default function PaymentStep() {
           );
         })}
       </div>
+
+      <DeliveryNotice items={items} />
 
       <button type="submit" disabled={isLoading || (!paidByGiftCard && !selectedVisible)}
         className="w-full py-3 rounded-xl font-display text-lg gradient-warm text-primary-foreground shadow-sticker hover:scale-105 transition-transform disabled:opacity-50">

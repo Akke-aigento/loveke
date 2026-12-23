@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { isGiftCardCode } from '@/integrations/sellqo/giftCard';
+import DeliveryNotice from '@/components/DeliveryNotice';
 
 export default function CartDrawer() {
   const { t } = useLanguage();
@@ -219,6 +220,7 @@ export default function CartDrawer() {
                   <span>{t('cart.total')}</span>
                   <span className="text-primary">€{total.toFixed(2)}</span>
                 </div>
+                <DeliveryNotice items={items} onNavigate={closeCart} />
                 <button
                   onClick={handleCheckout}
                   className="w-full py-3 rounded-xl font-display text-lg gradient-warm text-primary-foreground shadow-sticker hover:scale-105 transition-transform disabled:opacity-50"
