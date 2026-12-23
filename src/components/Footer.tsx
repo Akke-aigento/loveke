@@ -107,6 +107,10 @@ export default function Footer() {
           <div className="flex flex-col gap-1 text-center md:text-left">
             <span>{storeName ? `© ${new Date().getFullYear()} ${storeName}` : t('footer.copyright')}</span>
             <span>{t('footer.company')}</span>
+            <span>
+              {t('footer.shopBy')}{' '}
+              <a href="https://sellqo.app" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-primary transition-colors">SellQo</a>
+            </span>
           </div>
           {/* LOVEKE-LAUNCH-1: enkel de betaalmethodes die echt aanstaan (Stripe: kaart, Bancontact, iDEAL; plus overschrijving). */}
           <ul aria-label={t('footer.payments')} className="flex flex-wrap gap-2 items-center justify-center">
