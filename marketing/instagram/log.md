@@ -264,3 +264,26 @@ Sinds 22-12 gelden voor reels `nomadix-socials/shared/REELWIEL.md` (afwisseling,
 | di 26-01 19:10 (beste uur: 19u) | "Elk koppel op citytrip." Nog één foto, en dan de struik | 1 levende strip | roze · musettewals, 90 BPM in 3/4 · herkenning · klik op de maat · knipoog | strip 2 p. 10, tekstvakken vertaald |
 
 Tussen 29-12 en 26-01 geen strip-reel: kies een andere vorm (REELWIEL §3).
+
+## Week van 28 december 2026 — map `weeks/2026-12-28/`, beelden in `published/2026-12-28/`
+
+Weekrun 27-12 (REELWIEL, POSTS-2). De reel op aanvraag van di 29-12 19:20 ("Wie deed hier het meeste moeite?", al `approved`) telt mee, dus 3 nieuwe items = 4 in totaal. Data bij de start: laatste 30 d zijn bijna alle scores 0 bij bereik 7–14 (posts, carrousels) en 89–131 (reels op zondagavond 20 u). Signalen van Akke: geen. Geen nieuwe producten sinds 30-10. **Geen nieuw materiaal van Akke** (mediabibliotheek: enkel kopieën van geposte beelden). Instagram gekoppeld (token tot 05-02-2027).
+Andere aanpak: de voorbije weken vertelden wij óns verhaal; deze drie items zijn iets wat een koppel **samen gebruikt** (brief voorlezen, bingo spelen, naar elkaar wijzen). Doel: doorsturen. **Bewust geen sticker-story**: de 4 van december (02, 12, 18, 23) staan nog op `manual` en gingen dus nooit online.
+Kwaliteitspoort: eigen score + onafhankelijke subagent (carrousel 11, bingo 10, reel 10). Verwerkt: "morgen" → "op 1 januari"; "hij uit" → "de tv uit"; sterretjes bij de voetnoten; uithangbord op de cover volledig; bingo-spelregel (elk een eigen rij, anders wint niemand), rode stempel weg en "bij ons al binnen" weg (niet te staven); reel: 3 vragen i.p.v. 4 en meer tijd per vraag en per grap, hand en "WIJS!" lager, eindkaart met effen tekst. Niet verwerkt: zwetend koppel bij "koude voeten" en treinraam bij de tv-grap (bestaande strip, en "vanaf juni" vangt het op).
+
+| Dag + uur | Item | Pijler | Format / template | Hook | Caption | CTA | Licht/donker | Bucket | Uur: reden |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| do 31-12 12:10 | **Carrousel** 7 slides "Nieuwjaarsbrief voor je lief": kaft in rood en goud, dan gelijnd papier op rijm: op een stoel (kindertekening) → 4 beloftes met rode kleine lettertjes (koude voeten, gsm, aflevering, waar eten) → "Je kapoen, ……" en "Zet je naam erbij en stuur hem door" | samen | nieuwjaarsbrief / carousel-nieuwjaarsbrief · structuur **Hack List** (4 beloftes) | belofte | lang | delen | rood + goud, licht papier | explore, nieuw format | middag 12 u: carrousels scoren er best; oudejaarsdag, op tijd voor 1 januari |
+| za 02-01 10:40 **(test)** | Post "Koppelbingo januari": 9 vakjes, middelste = koffie op bed (Loveke Sweet Cup €24,95), "Kies elk een rij. De verliezer trakteert." | samen | bingo / post-koppelbingo-roze | belofte | middel | delen | fel (roze) + crème | test, experiment tijd | testslot: zaterdagvoormiddag, nog nooit voor een beeldpost; rustig in bed |
+| zo 03-01 20:35 | **Reel** "Ga naast je lief zitten. En wijs.": koppelspel met aftellen 3-2-1, "Wie snurkt er?" / "Wie heeft er altijd gelijk?" / "Wie ziet wie het liefst?" (→ "Allebei juist."), 18,2 s, map `reel-wijs/` | samen | reel-spel / reel-wijs · vorm **17 samen spelen** (nieuw) | uitdaging | middel | reageren | fel (oranje/rood) + crème eindkaart | explore | sterkste slot: zondag 20 u gaf gem. bereik 113 over 7 reels |
+
+Reelwiel §3 (reel-wijs): vorm 17 samen spelen · kleur oranje/rood · muziek surfrock in mi, 132 BPM, eigen compositie "Wijs op drie" (`reel-wijs/muziek.py`) · hook uitdaging · tempo stop-start met aftellen · einde "Nog eens. Maar nu eerlijk." (lus). Tegenover reel-zetelweek (lijstje, roze/navy, lo-fi, statement, rustig, stuur naar) 6 van 6 anders; tegenover reel-meeste-moeite (strip, geel, ukelelepop, vraag, bouwt op, stuur naar) 6 van 6 anders. Echt beeld = productfoto's hoodie-3 en hoodie-4 (Classic Hoodie), uitgesneden met `uitsnede.py`. Afwijking van de weektaak: eigen compositie i.p.v. een bibliotheeknummer, omdat de muziek op het aftellen moet stoppen.
+
+Drie vragen:
+- **Carrousel** · doorsturen: naar je lief op oudejaarsavond, "deze is van mij voor jou" · hook: nieuwjaarsbrief in rood en goud, "voor je lief" · idee: de kinderbrief van 1 januari, maar dan voor je lief. Score 12/12 na fixes (review 11).
+- **Post** · doorsturen: naar je lief of een bevriend koppel, "kies je rij" · hook: "Koppelbingo januari" · idee: speel januari samen uit. Score 11/12 (beeld 1: vooral icoontjes; review 10).
+- **Reel** · doorsturen: naar je lief, "straks doen we dit" · hook: "Ga naast je lief zitten. En wijs." · idee: wijs tegelijk. Score 11/12 (sendbaar 1; review 10 vóór de fixes).
+
+Geen links met UTM (enkel "loveke.be" als tekst).
+
+Nog niet gebruikt: tanktop (voorjaar), maatgids (wacht op echte foto's), kids-hoodie (laatst 09-11). Volgende week: Valentijn aankondigen kan, met eerlijke levertijd (5 tot 20 werkdagen).
