@@ -198,3 +198,10 @@ changelog-keys.
 - **Proxy ongewijzigd:** `/gift_card_balance`, `/cart_apply_gift_card` en `/cart_remove_gift_card` lopen via de algemene doorgave.
 - De teaser op de homepage en de footerlink volgen het SellQo-product (`useGiftCardAvailable`): product inactief = weg, zonder schakelaar in de code.
 - Werking en databank: `docs/role-audit.md` in de sellqo-repo, GIFTCARD-WEB-1.
+
+## XMAS-DELIVERY-1 — levertijd en Kerstmelding vóór betalen (17-12-2026)
+
+- **Was:** "5 tot 20 werkdagen" stond enkel op de productpagina. In mandje en checkout geen levertijd; de verzendstap (ShippingStep) wordt nooit getoond omdat de checkout 2 stappen telt.
+- **Nu:** `src/components/DeliveryNotice.tsx` boven de knop in `CartDrawer` en in `PaymentStep` (vóór "Bestelling plaatsen"). Hergebruikt `product.delivery`; nieuwe sleutels `cart.christmasNotice/christmasSure/christmasGiftCard` in nl/en/fr.
+- Enkel als er iets verzonden wordt (`hasShippedItems`: cadeaukaart telt niet). Kerstmelding van 20 november t.e.m. 24 december, lokale datum (`src/lib/christmasNotice.ts`, met test). Link naar de cadeaukaart enkel als SellQo ze actief heeft (`useGiftCardAvailable`).
+- Bestellen en betalen zelf ongewijzigd: geen nieuwe API-aanroep, geen wijziging aan knop, methodes of bedragen.
